@@ -102,22 +102,34 @@ export function getActivityBadgeHTML(act) {
   return `<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded text-[10px] font-extrabold">${act}</span>`;
 }
 
-export function getAgingLabel(timestamp, status) {
-  if (!timestamp) return '<span class="text-slate-400">-</span>';
-  const diffMs = Math.max(0, Date.now() - Number(timestamp));
-  const mins = Math.floor(diffMs / 60000);
-  const hours = Math.floor(mins / 60);
-  const days = Math.floor(hours / 24);
-  const label = days > 0 ? `${days}h ${hours % 24}j` : hours > 0 ? `${hours}j ${mins % 60}m` : `${mins}m`;
+export function getAgingLabel(timestampMs, status, station = "") {
+  const st = (status || "").trim();
+  const stn = (station || "").toLowerCase();
 
-  if (status === "Abnormality") {
-    if (days >= 7) {
-      return `<span class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 font-extrabold px-2.5 py-0.5 rounded-full text-[10px] border border-rose-200 animate-pulse">${label} (Kritis)</span>`;
-    }
-    if (days >= 3) {
-      return `<span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 font-bold px-2.5 py-0.5 rounded-full text-[10px] border border-amber-200">${label} (Lama)</span>`;
-    }
-    return `<span class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 font-semibold px-2.5 py-0.5 rounded-full text-[10px] border border-blue-100">${label}</span>`;
+  const isAbnormality = st === "Abnormality";
+  const isRepairOrRusak = st === "Rusak" || st === "Repair";
+  const isPartNg = stn.includes("part ng");
+
+  // Durasi HANYA aktif untuk Abnormality, Repair/Rusak, dan Part NG
+  if (!isAbnormality && !isRepairOrRusak && !isPartNg) {
+    return '<span class="text-slate-300">-</span>';
   }
-  return `<span class="text-slate-500 text-[11px]">${label}</span>`;
+
+  if (!timestampMs) {
+    return '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0 Hari</span>';
+  }
+
+  const diffMs = Date.now() - Number(timestampMs);
+  const days = Math.max(0, Math.floor(diffMs / 86400000));
+  const hours = Math.max(0, Math.floor((diffMs % 86400000) / 3600000));
+
+  const label = days > 0 ? `${days} Hari ${hours} Jam` : `${hours} Jam`;
+
+  if (days >= 7) {
+    return `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-extrabold">${label}</span>`;
+  }
+  if (days >= 3) {
+    return `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">${label}</span>`;
+  }
+  return `<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold">${label}</span>`;
 }
