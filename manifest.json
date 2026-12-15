@@ -1,0 +1,19 @@
+{
+  "name": "WIP Packaging Control - PT. KBI",
+  "short_name": "KBI WIP Pack",
+  "description": "Aplikasi Kontrol Packaging WIP PT. Kyoraku Blowmolding Indonesia (Plant-1 & Plant-2)",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F7FA",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
