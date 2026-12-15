@@ -358,10 +358,26 @@ function renderMonitorPage() {
     if (!el) return;
 
     const stationMeta = [
-      { name: "Empty Area", dot: "bg-emerald-400", bar: primaryBarClass },
-      { name: "Storage WIP", dot: "bg-rose-500", bar: "bg-rose-500" },
-      { name: "Storage FG", dot: "bg-amber-400", bar: "bg-amber-400 text-slate-950" },
-      { name: "Part NG", dot: "bg-violet-500", bar: "bg-violet-500" }
+      {
+        name: "Empty Area",
+        dot: "bg-emerald-400",
+        bar: "bg-emerald-500 text-slate-950"
+      },
+      {
+        name: "Storage WIP",
+        dot: "bg-amber-400",
+        bar: "bg-amber-400 text-slate-950"
+      },
+      {
+        name: "Storage FG",
+        dot: "bg-blue-400",
+        bar: "bg-blue-500 text-white"
+      },
+      {
+        name: "Part NG",
+        dot: "bg-rose-500",
+        bar: "bg-rose-500 text-white"
+      }
     ];
 
     const counts = stationMeta.map((m) => {
@@ -381,7 +397,7 @@ function renderMonitorPage() {
       : counts.map((c) => {
           if (c.count <= 0) return "";
           const wPct = Math.max(8, (c.count / total) * 100);
-          return `<div style="width:${wPct}%" class="h-full ${c.bar} flex items-center justify-center text-[11px] font-extrabold text-white tabular-nums px-1 truncate" title="${c.name}: ${c.count} Unit">${c.count}</div>`;
+          return `<div style="width:${wPct}%" class="h-full ${c.bar} flex items-center justify-center text-[11px] font-extrabold tabular-nums px-1 truncate" title="${c.name}: ${c.count} Unit">${c.count}</div>`;
         }).join("");
 
     const legendRows = counts.map((c) => `
@@ -413,8 +429,8 @@ function renderMonitorPage() {
     `;
   };
 
-  buildStationBreakdown("Plant-1", "breakdownPlant1", "bg-emerald-500");
-  buildStationBreakdown("Plant-2", "breakdownPlant2", "bg-blue-500");
+  buildStationBreakdown("Plant-1", "breakdownPlant1");
+  buildStationBreakdown("Plant-2", "breakdownPlant2");
 
   // Tabel Monitoring Real-Time
   const q = (document.getElementById("monitorSearchInput")?.value || "").toLowerCase();
