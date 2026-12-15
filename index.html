@@ -396,6 +396,10 @@
                 <i data-lucide="wrench" class="w-5 h-5 text-amber-400"></i>
                 <span>Laporkan Rusak</span>
               </button>
+              <button type="button" onclick="App.selectTransactionAction('Selesai Repair')" data-tx="Selesai Repair" class="tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-emerald-500/60 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                <span>Selesai Repair</span>
+              </button>
               <button type="button" onclick="App.selectTransactionAction('Hilang')" data-tx="Hilang" class="tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
                 <i data-lucide="help-circle" class="w-5 h-5 text-rose-400"></i>
                 <span>Laporkan Hilang</span>
@@ -415,15 +419,25 @@
               </datalist>
             </div>
 
-            <!-- Pilihan Plant Penerima saat Kembali dari Customer -->
-            <div id="txReturnPlantWrapper" class="hidden bg-emerald-500/10 p-3.5 rounded-xl border border-emerald-500/30 space-y-1.5">
-              <label for="txReturnPlantSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase">Diterima Kembali di Plant</label>
-              <select id="txReturnPlantSelect" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
-                <option value="Plant-1">KBI Plant-1</option>
-                <option value="Plant-2">KBI Plant-2</option>
-              </select>
-            </div>
-
+            <!-- Pilihan Plant & Station saat Selesai Repair -->
+<div id="txRepairWrapper" class="hidden bg-emerald-500/10 p-3.5 rounded-xl border border-emerald-500/30 grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <div>
+    <label for="txRepairPlantSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase mb-1">Masuk Kembali ke Plant</label>
+    <select id="txRepairPlantSelect" class="w-full h-11 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
+      <option value="Plant-1">KBI Plant-1</option>
+      <option value="Plant-2">KBI Plant-2</option>
+    </select>
+  </div>
+  <div>
+    <label for="txRepairStationSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase mb-1">Station Awal</label>
+    <select id="txRepairStationSelect" class="w-full h-11 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
+      <option value="Empty Area">Empty Area</option>
+      <option value="Storage WIP">Storage WIP</option>
+      <option value="Storage FG">Storage FG</option>
+    </select>
+  </div>
+</div>
+            
             <div>
               <label for="txNotesInput" class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">Catatan Transaksi (Opsional)</label>
               <input type="text" id="txNotesInput" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-medium text-white" placeholder="Contoh: Surat jalan #123 / Alasan abnormality...">
