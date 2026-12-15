@@ -1,78 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  -webkit-tap-highlight-color: transparent;
+/* =========================================================================
+   DARK INDUSTRIAL TELEMETRY THEME - WIP PACKAGING CONTROL (PT. KBI)
+   ========================================================================= */
+:root {
+  --bg-canvas: #161B22;
+  --bg-chrome: #11161D;
+  --bg-surface: #1E2530;
+  --bg-elevated: #262F3D;
+  --brand-accent: #F22B00;
 }
 
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: #f8fafc; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: #E2E8F0;
+}
 
-@keyframes scanline {
-  0%, 100% { top: 14%; }
-  50% { top: 84%; }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Semantic Surface Gradients on KPI Cards */
+.kpi-card-emerald {
+  background-image: radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.14), transparent 58%);
+}
+
+.kpi-card-indigo {
+  background-image: radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.16), transparent 58%);
+}
+
+.kpi-card-sla {
+  background-image: radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.12), transparent 58%);
+}
+
+.kpi-card-rose {
+  background-image: radial-gradient(circle at 88% 22%, rgba(244, 63, 94, 0.15), transparent 58%);
+}
+
+/* Scanner Laser Sweep Animation */
+@keyframes scannerSweep {
+  0%, 100% {
+    top: 10%;
+    opacity: 0.45;
+  }
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
 }
 
 .scanner-laser {
-  animation: scanline 2.2s ease-in-out infinite;
+  animation: scannerSweep 2.1s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
 }
 
-/* Pembedaan warna tegas Transfer Antar-Plant agar tidak tertukar */
-.tx-action-btn {
-  white-space: nowrap;
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.tx-action-btn.transfer-p1-to-p2 {
-  background-color: #eff6ff;
-  border-color: #60a5fa;
-  color: #1e3a8a;
+::-webkit-scrollbar-track {
+  background: #161B22;
 }
 
-.tx-action-btn.transfer-p1-to-p2:hover {
-  background-color: #dbeafe;
-  border-color: #2563eb;
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
 }
 
-.tx-action-btn.transfer-p2-to-p1 {
-  background-color: #ecfdf5;
-  border-color: #34d399;
-  color: #064e3b;
-}
-
-.tx-action-btn.transfer-p2-to-p1:hover {
-  background-color: #d1fae5;
-  border-color: #059669;
-}
-
-/* Footer 2 baris presisi */
-.app-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  line-height: 1.35;
-}
-
-.footer-line-1 {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #64748b;
-}
-
-.footer-line-2 {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #94a3b8;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scanner-laser,
-  .animate-pulse,
-  .animate-ping,
-  .animate-spin {
-    animation: none !important;
-  }
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }
