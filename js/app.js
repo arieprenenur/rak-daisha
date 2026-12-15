@@ -223,7 +223,7 @@ function navigateTo(pageId) {
 }
 
 // =========================================================================
-// MENU 1: LIVE MONITOR PACKAGING
+// MENU 1: LIVE MONITOR PACKAGING & DETAIL KLIK CARD
 // =========================================================================
 function setMonitorPlantFilter(plant) {
   monitorPlantFilter = plant;
@@ -235,6 +235,84 @@ function setMonitorPlantFilter(plant) {
       : "h-9 px-3.5 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition";
   });
   renderMonitorPage();
+}
+
+function groupPackagingByKey(items, keyFn) {
+  const map = new Map();
+  items.forEach((item) => {
+    const k = (keyFn(item) || "Tidak Diketahui").trim() || "Tidak Diketahui";
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(item[0]);
+  });
+  return Array.from(map.entries())
+    .map(([groupName, ids]) => ({ groupName, ids, count: ids.length }))
+    .sort((a, b) => b.count - a.count || a.groupName.localeCompare(b.groupName));
+}
+
+function renderGroupedDetailHtml(groups, badgeColorClass = "bg-slate-900 text-white") {
+  if (!groups.length) {
+    return '<p class="text-xs text-slate-400 italic text-center py-6">Tidak ada data unit pada kategori ini.</p>';
+  }
+  return groups.map((g) => `
+    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-extrabold text-slate-900 text-xs">${g.groupName}</span>
+        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${badgeColorClass}">${g.count} Unit</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        ${g.ids.map((id) => `<span class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-[11px] text-slate-700">${id}</span>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function openCardDetail(cardType) {
+  const allPack = cachedDb.packaging || [];
+  const modal = document.getElementById("cardDetailModal");
+  const titleEl = document.getElementById("cardDetailTitle");
+  const subEl = document.getElementById("cardDetailSubtitle");
+  const bodyEl = document.getElementById("cardDetailBody");
+  if (!modal || !titleEl || !subEl || !bodyEl) return;
+
+  if (cardType === "plant1") {
+    const items = allPack.filter((p) => p[3] === "Normal" && p[2] === "Plant-1");
+    titleEl.innerText = `Detail Plant-1 (KBI-1) — ${items.length} Unit`;
+    subEl.innerText = "Rincian jumlah dan nomor rak normal per station di Plant-1";
+    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[5] || "Tanpa Station"), "bg-emerald-700 text-white");
+  } else if (cardType === "plant2") {
+    const items = allPack.filter((p) => p[3] === "Normal" && p[2] === "Plant-2");
+    titleEl.innerText = `Detail Plant-2 (KBI-2) — ${items.length} Unit`;
+    subEl.innerText = "Rincian jumlah dan nomor rak normal per station di Plant-2";
+    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[5] || "Tanpa Station"), "bg-sky-700 text-white");
+  } else if (cardType === "abnormality") {
+    const items = allPack.filter((p) => p[3] === "Abnormality");
+    titleEl.innerText = `Detail Abnormality — ${items.length} Unit`;
+    subEl.innerText = "Rincian lokasi (Opuco / Customer / Supplier) dan nomor rak";
+    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[4] || "Lokasi Tidak Tercatat"), "bg-blue-700 text-white");
+  } else if (cardType === "ng") {
+    const items = allPack.filter((p) => p[3] === "Rusak" || p[3] === "Hilang");
+    titleEl.innerText = `Detail Rusak / Hilang — ${items.length} Unit`;
+    subEl.innerText = "Rincian status, lokasi, dan nomor rak yang rusak atau hilang";
+    bodyEl.innerHTML = renderGroupedDetailHtml(
+      groupPackagingByKey(items, (p) => `${p[3]} • ${p[4] || "-"}`),
+      "bg-rose-700 text-white"
+    );
+  } else {
+    titleEl.innerText = `Detail Semua Packaging — ${allPack.length} Unit`;
+    subEl.innerText = "Rincian jumlah dan nomor unit berdasarkan status & lokasi";
+    bodyEl.innerHTML = renderGroupedDetailHtml(
+      groupPackagingByKey(allPack, (p) => `${p[3]} • ${p[4] || p[2] || "-"}`),
+      "bg-slate-900 text-white"
+    );
+  }
+
+  modal.classList.remove("hidden");
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function closeCardDetailModal() {
+  const modal = document.getElementById("cardDetailModal");
+  if (modal) modal.classList.add("hidden");
 }
 
 function renderMonitorPage() {
@@ -1008,6 +1086,8 @@ window.App = {
   syncAllData,
   setMonitorPlantFilter,
   renderMonitorPage,
+  openCardDetail,
+  closeCardDetailModal,
   openLogin: openLoginModal,
   closeLogin: closeLoginModal,
   switchLoginMode,
