@@ -397,7 +397,7 @@ function renderMonitorPage() {
         <td class="py-3 px-2">${getStatusBadgeHTML(p[3])}</td>
         <td class="py-3 px-2 font-bold text-slate-800">${p[4]}</td>
         <td class="py-3 px-2 text-xs text-slate-600 font-semibold">${p[5] || "-"}</td>
-        <td class="py-3 px-3">${getAgingLabel(p[6], p[3])}</td>
+        <td class="py-3 px-3">${getAgingLabel(p[6], p[3], p[5] || p[4] || "")}</td>
       </tr>
     `).join("");
   }
