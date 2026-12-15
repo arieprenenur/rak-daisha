@@ -189,7 +189,7 @@ function navigateTo(pageId) {
   }
 
   const pageMeta = {
-    monitor: ["KPI • Live Monitor", "Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer"],
+    monitor: ["Live Monitor Packaging", "Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer"],
     scanner: ["Scan Packaging", "Transfer antar-plant (Plant-1 ⇄ Plant-2) & Abnormality ke Customer"],
     opname: ["Stock Opname", "Verifikasi fisik detail per station (Empty Area, Storage WIP, Storage FG, Part NG)"],
     master: ["Master Data & QR", "Kelola database packaging, station opname, pengguna & cetak label QR"],
