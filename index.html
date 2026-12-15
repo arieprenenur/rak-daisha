@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -7,7 +7,7 @@
 
   <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#11161D">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,117 +15,120 @@
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" href="/icons/icon.svg">
 
-  <!-- Tailwind CSS, Lucide Icons & jsQR -->
+  <!-- Fonts, Tailwind CSS, Lucide Icons & jsQR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="bg-[#F4F7FA] text-slate-800 min-h-screen flex flex-col md:flex-row antialiased selection:bg-orange-100 selection:text-orange-900">
+<body class="bg-[#161B22] text-slate-200 min-h-screen flex flex-col md:flex-row antialiased selection:bg-[#F22B00]/30 selection:text-white">
 
   <!-- TOAST NOTIFICATION -->
   <div id="toastNotification" class="fixed top-4 right-4 left-4 sm:left-auto z-[95] transform -translate-y-32 opacity-0 transition-all duration-300 pointer-events-none flex justify-center sm:justify-end">
-    <div id="toastContent" class="flex items-center gap-3 bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-800 max-w-sm w-full sm:w-auto">
+    <div id="toastContent" class="flex items-center gap-3 bg-[#1E2530] text-slate-100 px-4 py-3.5 rounded-xl shadow-2xl border border-slate-700/80 max-w-sm w-full sm:w-auto">
       <div id="toastIcon" class="shrink-0"></div>
       <p id="toastMessage" class="text-xs font-bold leading-snug"></p>
     </div>
   </div>
 
   <!-- MODAL DUAL-LOGIN -->
-  <div id="loginModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-200 relative">
-      <button onclick="App.closeLogin()" class="absolute top-5 right-5 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition" aria-label="Tutup">
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
+    <div class="bg-[#1E2530] rounded-2xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-700/80 relative">
+      <button onclick="App.closeLogin()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition" aria-label="Tutup">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
       <div class="text-center mb-5">
-        <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto mb-3">
-          <img src="/icons/icon.svg" alt="Logo KBI" class="w-10 h-10 rounded-lg">
+        <div class="w-14 h-14 rounded-2xl bg-[#161B22] border border-slate-700 flex items-center justify-center mx-auto mb-3">
+          <img src="/icons/icon.svg" alt="Logo KBI" class="w-9 h-9 rounded-lg">
         </div>
-        <h2 class="text-lg font-black text-slate-900 tracking-tight">WIP Packaging Control</h2>
-        <p class="text-xs text-slate-500 font-medium mt-0.5">PT. Kyoraku Blowmolding Indonesia</p>
+        <h2 class="text-base font-extrabold text-white tracking-tight">WIP Packaging Control</h2>
+        <p class="text-xs text-slate-400 font-medium mt-0.5">PT. Kyoraku Blowmolding Indonesia</p>
       </div>
 
-      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-2xl mb-5">
-        <button type="button" onclick="App.switchLoginMode('operator')" id="tabLoginOperator" class="h-10 rounded-xl font-extrabold text-xs bg-white text-slate-900 shadow-xs flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="scan-line" class="w-3.5 h-3.5 text-emerald-600"></i> Operator Scan
+      <div class="grid grid-cols-2 gap-1.5 bg-[#161B22] p-1.5 rounded-xl border border-slate-800 mb-5">
+        <button type="button" onclick="App.switchLoginMode('operator')" id="tabLoginOperator" class="h-10 rounded-lg font-extrabold text-xs bg-[#262F3D] text-white shadow-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="scan-line" class="w-3.5 h-3.5 text-emerald-400"></i> Operator Scan
         </button>
-        <button type="button" onclick="App.switchLoginMode('admin')" id="tabLoginAdmin" class="h-10 rounded-xl font-bold text-xs text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition">
+        <button type="button" onclick="App.switchLoginMode('admin')" id="tabLoginAdmin" class="h-10 rounded-lg font-bold text-xs text-slate-400 hover:text-white flex items-center justify-center gap-1.5 transition">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#F22B00]"></i> Login Admin
         </button>
       </div>
 
       <form onsubmit="event.preventDefault(); App.handleLoginSubmit();" class="space-y-4">
         <div>
-          <label for="usernameInput" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Username / NIK</label>
-          <input type="text" id="usernameInput" autocomplete="username" class="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 text-slate-900 font-semibold text-sm" placeholder="Contoh: operator / admin">
+          <label for="usernameInput" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Username / NIK</label>
+          <input type="text" id="usernameInput" autocomplete="username" class="w-full h-11 px-4 bg-[#161B22] border border-slate-700 rounded-xl focus:outline-none focus:border-[#F22B00] text-white font-semibold text-sm" placeholder="Contoh: operator / admin">
         </div>
 
         <div id="adminPasswordWrapper" class="hidden">
-          <label for="passwordInput" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">PIN / Password Admin</label>
-          <input type="password" id="passwordInput" autocomplete="current-password" inputmode="numeric" class="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F22B00] text-slate-900 font-semibold text-sm" placeholder="Masukkan PIN Admin">
+          <label for="passwordInput" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">PIN / Password Admin</label>
+          <input type="password" id="passwordInput" autocomplete="current-password" inputmode="numeric" class="w-full h-11 px-4 bg-[#161B22] border border-slate-700 rounded-xl focus:outline-none focus:border-[#F22B00] text-white font-semibold text-sm" placeholder="Masukkan PIN Admin">
         </div>
 
-        <p id="loginModeHint" class="text-[11px] text-emerald-700 bg-emerald-50/80 border border-emerald-200/70 px-3 py-2 rounded-xl font-medium"></p>
+        <p id="loginModeHint" class="text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3 py-2 rounded-xl font-medium"></p>
 
-        <button type="submit" id="btnLogin" class="w-full h-12 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-xs tracking-wider uppercase">
+        <button type="submit" id="btnLogin" class="w-full h-11 bg-[#F22B00] hover:bg-[#d92600] text-white font-extrabold rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-xs tracking-wider uppercase">
           <span>Masuk Mode Operator</span>
         </button>
 
-        <p id="loginError" class="text-xs text-rose-600 font-bold text-center bg-rose-50 border border-rose-100 py-2.5 px-3 rounded-xl hidden"></p>
+        <p id="loginError" class="text-xs text-rose-400 font-bold text-center bg-rose-500/10 border border-rose-500/30 py-2.5 px-3 rounded-xl hidden"></p>
       </form>
     </div>
   </div>
 
   <!-- MODAL KONFIRMASI HAPUS -->
-  <div id="confirmModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-100 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+  <div id="confirmModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
+    <div class="bg-[#1E2530] rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-700/80 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center mx-auto mb-3">
         <i data-lucide="alert-triangle" class="w-6 h-6"></i>
       </div>
-      <h3 class="text-base font-extrabold text-slate-900 mb-1.5">Konfirmasi Hapus Data</h3>
-      <p id="confirmModalText" class="text-xs text-slate-500 mb-6 leading-relaxed"></p>
+      <h3 class="text-base font-extrabold text-white mb-1.5">Konfirmasi Hapus Data</h3>
+      <p id="confirmModalText" class="text-xs text-slate-400 mb-6 leading-relaxed"></p>
       <div class="grid grid-cols-2 gap-3">
-        <button onclick="document.getElementById('confirmModal').classList.add('hidden')" class="h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Batal</button>
-        <button id="btnConfirmAction" class="h-11 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs">Ya, Hapus</button>
+        <button onclick="document.getElementById('confirmModal').classList.add('hidden')" class="h-10 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs">Batal</button>
+        <button id="btnConfirmAction" class="h-10 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs">Ya, Hapus</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL PANDUAN INSTALL PWA -->
-  <div id="installGuideModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-100 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-sm font-extrabold text-slate-900">Pasang Aplikasi di HP (PWA)</h3>
-        <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-xl">
+  <div id="installGuideModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[85] flex items-center justify-center p-4">
+    <div class="bg-[#1E2530] rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-700/80 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-700/70 pb-3">
+        <h3 class="text-sm font-extrabold text-white">Pasang Aplikasi di HP (PWA)</h3>
+        <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" class="p-1.5 text-slate-400 hover:text-white rounded-xl">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="space-y-2.5 text-xs text-slate-600">
-        <p><strong>Android (Chrome):</strong> Ketuk menu titik tiga (⋮) di pojok kanan atas &rarr; pilih <strong>Install App / Tambahkan ke Layar Utama</strong>.</p>
-        <p><strong>iPhone (Safari):</strong> Ketuk ikon <strong>Share</strong> di bawah &rarr; pilih <strong>Add to Home Screen</strong>.</p>
+      <div class="space-y-2.5 text-xs text-slate-300">
+        <p><strong class="text-white">Android (Chrome):</strong> Ketuk menu titik tiga (⋮) di pojok kanan atas &rarr; pilih <strong class="text-emerald-400">Install App / Tambahkan ke Layar Utama</strong>.</p>
+        <p><strong class="text-white">iPhone (Safari):</strong> Ketuk ikon <strong class="text-white">Share</strong> di bawah &rarr; pilih <strong class="text-emerald-400">Add to Home Screen</strong>.</p>
       </div>
-      <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" class="w-full h-11 bg-slate-900 text-white font-bold rounded-xl text-xs">Mengerti</button>
+      <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" class="w-full h-10 bg-[#F22B00] text-white font-bold rounded-xl text-xs">Mengerti</button>
     </div>
   </div>
 
-  <!-- MODAL RINCIAN KARTU KPI -->
-  <div id="cardDetailModal" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+  <!-- MODAL RINCIAN KARTU KPI (DARK TELEMETRY) -->
+  <div id="cardDetailModal" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#1E2530] rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-700/80 max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-700/70 pb-3.5">
         <div>
-          <h3 id="cardDetailTitle" class="text-base font-black text-slate-900">Detail Kategori</h3>
-          <p id="cardDetailSubtitle" class="text-xs text-slate-500 font-medium mt-0.5">Rincian lokasi dan nomor unit</p>
+          <h3 id="cardDetailTitle" class="text-base font-extrabold text-white">Detail Kategori</h3>
+          <p id="cardDetailSubtitle" class="text-xs text-slate-400 font-medium mt-0.5">Rincian lokasi dan nomor unit</p>
         </div>
-        <button onclick="App.closeCardDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Tutup rincian">
+        <button onclick="App.closeCardDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Tutup rincian">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div id="cardDetailBody" class="mt-4 space-y-3 overflow-y-auto pr-1 text-xs"></div>
 
-      <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
-        <button onclick="App.closeCardDetailModal()" class="h-10 px-4 rounded-xl bg-slate-900 text-white font-extrabold text-xs hover:bg-slate-800 transition">
+      <div class="mt-4 pt-3 border-t border-slate-700/70 flex justify-end">
+        <button onclick="App.closeCardDetailModal()" class="h-10 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs transition">
           Tutup
         </button>
       </div>
@@ -133,25 +136,20 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- DESKTOP FIXED SIDEBAR (>= 768px)                                      -->
+  <!-- DESKTOP SLIM ICON SIDEBAR (>= 768px)                                  -->
   <!-- ===================================================================== -->
-  <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200/90 shrink-0 sticky top-0 h-screen z-30">
-    <div class="h-16 px-5 border-b border-slate-100 flex items-center gap-3">
-      <img src="/icons/icon.svg" alt="Logo PT. KBI" class="w-9 h-9 rounded-xl border border-slate-200 shrink-0">
-      <div class="min-w-0">
-        <h1 class="text-xs font-black text-slate-900 leading-none truncate">WIP PACKAGING</h1>
-        <p class="text-[10px] text-[#F22B00] font-extrabold uppercase mt-1 truncate">PT. KBI Plant 1 & 2</p>
-      </div>
-    </div>
+  <aside class="hidden md:flex flex-col items-center w-16 bg-[#11161D] border-r border-slate-800/90 shrink-0 sticky top-0 h-screen z-30 py-3">
+    <button onclick="App.navigateTo('monitor')" class="w-10 h-10 rounded-xl bg-[#1E2530] border border-slate-700/80 flex items-center justify-center mb-4 hover:border-slate-500 transition" title="WIP Packaging Control - PT. KBI">
+      <img src="/icons/icon.svg" alt="Logo PT. KBI" class="w-6 h-6 rounded">
+    </button>
 
-    <nav id="desktopNavList" class="flex-1 p-3 space-y-1.5 overflow-y-auto"></nav>
+    <nav id="desktopNavList" class="flex-1 w-full px-2 space-y-2 flex flex-col items-center overflow-y-auto"></nav>
 
-    <div class="p-3 border-t border-slate-100 space-y-2">
-      <button onclick="App.promptInstallPwa()" class="w-full h-10 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold flex items-center gap-2.5 transition">
-        <i data-lucide="smartphone" class="w-4 h-4 text-[#F22B00] shrink-0"></i>
-        <span class="truncate">Install PWA di HP</span>
+    <div class="w-full px-2 pt-3 border-t border-slate-800/90 flex flex-col items-center gap-2">
+      <button onclick="App.promptInstallPwa()" class="w-10 h-10 rounded-xl bg-[#1E2530] hover:bg-[#262F3D] text-slate-400 hover:text-white border border-slate-700/70 flex items-center justify-center transition" title="Install PWA di HP">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
       </button>
-      <div id="sidebarAuthBox"></div>
+      <div id="sidebarAuthBox" class="w-full flex justify-center"></div>
     </div>
   </aside>
 
@@ -160,28 +158,28 @@
   <!-- ===================================================================== -->
   <div class="flex-1 flex flex-col min-w-0 pb-24 md:pb-6 justify-between">
     <div>
-      <!-- BANNER MODE PREVIEW (Tampil otomatis saat APP_MODE = "preview") -->
-      <div id="previewModeBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2 text-xs font-extrabold flex flex-wrap items-center justify-between gap-2">
+      <!-- BANNER MODE PREVIEW -->
+      <div id="previewModeBanner" class="hidden bg-amber-500/95 text-slate-950 px-4 py-2 text-xs font-extrabold flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <i data-lucide="flask-conical" class="w-4 h-4 shrink-0"></i>
-          <span>MODE PREVIEW: Menggunakan data contoh lokal (Login Demo: <code class="bg-black/10 px-1.5 py-0.5 rounded">operator</code> tanpa PIN | <code class="bg-black/10 px-1.5 py-0.5 rounded">admin</code> PIN <code class="bg-black/10 px-1.5 py-0.5 rounded">1234</code>)</span>
+          <span>MODE PREVIEW: Menggunakan data contoh lokal (Login Demo: <code class="bg-black/15 px-1.5 py-0.5 rounded">operator</code> tanpa PIN | <code class="bg-black/15 px-1.5 py-0.5 rounded">admin</code> PIN <code class="bg-black/15 px-1.5 py-0.5 rounded">1234</code>)</span>
         </div>
-        <button onclick="App.resetPreviewDemo()" class="px-2.5 py-1 bg-slate-900 text-white rounded-lg text-[11px] font-bold hover:bg-slate-800 transition">
+        <button onclick="App.resetPreviewDemo()" class="px-2.5 py-1 bg-slate-950 text-white rounded-lg text-[11px] font-bold hover:bg-slate-800 transition">
           Reset Data Demo
         </button>
       </div>
 
       <!-- MOBILE TOP HEADER -->
-      <header class="md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 px-4 h-14 flex items-center justify-between gap-2">
+      <header class="md:hidden bg-[#11161D]/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30 px-4 h-14 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <img src="/icons/icon.svg" alt="KBI" class="w-8 h-8 rounded-xl border border-slate-200 shrink-0">
+          <img src="/icons/icon.svg" alt="KBI" class="w-8 h-8 rounded-xl border border-slate-700 shrink-0">
           <div class="min-w-0">
-            <h2 class="text-xs font-black text-slate-900 leading-none truncate">WIP PACKAGING CONTROL</h2>
-            <p class="text-[10px] text-slate-500 font-semibold mt-0.5 truncate">PT. Kyoraku Blowmolding Indonesia</p>
+            <h2 class="text-xs font-black text-white leading-none truncate">WIP PACKAGING CONTROL</h2>
+            <p class="text-[10px] text-slate-400 font-medium mt-0.5 truncate">PT. Kyoraku Blowmolding Indonesia</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="App.syncAllData()" class="w-9 h-9 bg-slate-100 text-slate-700 rounded-xl flex items-center justify-center" aria-label="Sinkronkan">
+          <button onclick="App.syncAllData()" class="w-9 h-9 bg-[#1E2530] border border-slate-700/80 text-slate-300 rounded-xl flex items-center justify-center" aria-label="Sinkronkan">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
           </button>
           <div id="mobileAuthBtn"></div>
@@ -189,137 +187,167 @@
       </header>
 
       <!-- DESKTOP TOP HEADER -->
-      <header class="hidden md:flex bg-white border-b border-slate-200/80 sticky top-0 z-20 px-6 lg:px-8 h-16 items-center justify-between">
-        <div>
-          <h2 id="headerPageTitle" class="text-base font-black text-slate-900">Live Monitor Packaging</h2>
-          <p id="headerPageSubtitle" class="text-xs text-slate-400 font-medium">Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer</p>
-        </div>
+      <header class="hidden md:flex bg-[#11161D]/95 backdrop-blur-md border-b border-slate-800/90 sticky top-0 z-20 px-6 h-14 items-center justify-between">
         <div class="flex items-center gap-3">
-          <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">Auto-Sync: <strong id="autoSyncCountdown" class="text-slate-900">60d</strong></span>
-          <button onclick="App.syncAllData()" class="h-10 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition">
-            <i data-lucide="refresh-cw" id="globalSyncIcon" class="w-3.5 h-3.5"></i> Sinkron Data
+          <h2 id="headerPageTitle" class="text-base font-extrabold text-white tracking-tight">KPI &bull; Live Monitor</h2>
+          <span id="headerPageSubtitle" class="hidden xl:inline-block text-xs text-slate-400 font-medium border-l border-slate-700 pl-3">PT. Kyoraku Blowmolding Indonesia (Plant-1 & Plant-2)</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2 bg-[#1E2530] border border-slate-700/80 rounded-full px-3.5 py-1.5 text-xs">
+            <span class="text-slate-400 font-medium">Auto-Sync:</span>
+            <strong id="autoSyncCountdown" class="text-emerald-400 font-extrabold tabular-nums">60s</strong>
+          </div>
+          <button onclick="App.syncAllData()" class="h-9 px-3.5 bg-[#1E2530] hover:bg-[#262F3D] border border-slate-700/80 text-slate-200 font-bold text-xs rounded-full flex items-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" id="globalSyncIcon" class="w-3.5 h-3.5 text-emerald-400"></i> Sync
           </button>
         </div>
       </header>
 
-      <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-6">
+      <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
         <!-- =============================================================== -->
-        <!-- MENU 1: LIVE MONITOR PACKAGING                                  -->
+        <!-- MENU 1: LIVE MONITOR PACKAGING (DARK TELEMETRY DASHBOARD)       -->
         <!-- =============================================================== -->
-        <section id="section-monitor" class="app-section space-y-6">
-          <!-- KPI Cards (Klik untuk lihat rincian lokasi & nomor unit) -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-            <div onclick="App.openCardDetail('plant1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant1');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-emerald-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
-              <div class="flex items-start justify-between">
-                <div>
-                  <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">KBI Plant-1</p>
-                  <h3 id="kpiPlant1" class="text-3xl font-black text-slate-900 mt-1">0</h3>
-                  <p class="text-[11px] text-emerald-600 font-bold mt-1">In-Plant Normal &bull; Klik detail</p>
+        <section id="section-monitor" class="app-section space-y-5">
+          <!-- BARIS 1: 4 KPI CARDS (INTERAKTIF / KLIK DETAIL) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: KBI Plant-1 -->
+            <div onclick="App.openCardDetail('plant1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant1');}" class="kpi-card-emerald relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-emerald-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-slate-200">KBI Plant-1</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Emerald</span>
+              </div>
+              <div class="mt-4 mb-3 flex items-baseline gap-2 relative z-10">
+                <h3 id="kpiPlant1" class="text-4xl font-extrabold text-white tabular-nums tracking-tight">0</h3>
+                <span class="text-xs font-semibold text-slate-400">Unit</span>
+              </div>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#F22B00]/15 text-[#F22B00] border border-[#F22B00]/30 tracking-wider">KBI-1 NORMAL</span>
+                <span class="text-[11px] text-slate-400 font-medium">Klik detail &rarr;</span>
+              </div>
+              <i data-lucide="factory" class="w-16 h-16 text-emerald-400/10 absolute right-3 bottom-3 pointer-events-none"></i>
+            </div>
+
+            <!-- Card 2: KBI Plant-2 -->
+            <div onclick="App.openCardDetail('plant2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant2');}" class="kpi-card-indigo relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-indigo-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-slate-200">KBI Plant-2</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Indigo</span>
+              </div>
+              <div class="mt-4 mb-3 flex items-baseline gap-2 relative z-10">
+                <h3 id="kpiPlant2" class="text-4xl font-extrabold text-white tabular-nums tracking-tight">0</h3>
+                <span class="text-xs font-semibold text-slate-400">Unit</span>
+              </div>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 tracking-wider">KBI-2 NORMAL</span>
+                <span class="text-[11px] text-slate-400 font-medium">Klik detail &rarr;</span>
+              </div>
+              <i data-lucide="building-2" class="w-16 h-16 text-indigo-400/10 absolute right-3 bottom-3 pointer-events-none"></i>
+            </div>
+
+            <!-- Card 3: Abnormality Cust (SLA) -->
+            <div onclick="App.openCardDetail('abnormality')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('abnormality');}" class="kpi-card-sla relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-amber-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-slate-200">Abnormality Cust</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700/80 text-slate-300 border border-slate-600/70">SLA</span>
+              </div>
+              <div class="mt-4 mb-2 flex items-center justify-between gap-2 relative z-10">
+                <div class="flex items-baseline gap-2">
+                  <h3 id="kpiAbnormality" class="text-4xl font-extrabold text-white tabular-nums tracking-tight">0</h3>
+                  <span class="text-xs font-semibold text-slate-400">Unit</span>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <i data-lucide="factory" class="w-5 h-5"></i>
+                <span id="kpiAbnSlaBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/40">
+                  <i data-lucide="alert-triangle" class="w-3 h-3"></i> SLA Monitor
+                </span>
+              </div>
+              <div class="space-y-1.5 relative z-10">
+                <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+                  <span id="kpiAbnTopLoc">Klik lihat lokasi customer</span>
+                  <span id="kpiAbnSlaLabel">SLA 7 Hari</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="kpiAbnSlaBar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 35%"></div>
                 </div>
               </div>
             </div>
 
-            <div onclick="App.openCardDetail('plant2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant2');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-indigo-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
-              <div class="flex items-start justify-between">
-                <div>
-                  <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">KBI Plant-2</p>
-                  <h3 id="kpiPlant2" class="text-3xl font-black text-slate-900 mt-1">0</h3>
-                  <p class="text-[11px] text-indigo-600 font-bold mt-1">In-Plant Normal &bull; Klik detail</p>
-                </div>
-                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                  <i data-lucide="building-2" class="w-5 h-5"></i>
-                </div>
+            <!-- Card 4: Rusak / Hilang -->
+            <div onclick="App.openCardDetail('ng')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('ng');}" class="kpi-card-rose relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-rose-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-slate-200">Rusak / Hilang</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">Rose</span>
               </div>
-            </div>
-
-            <div onclick="App.openCardDetail('abnormality')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('abnormality');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-blue-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
-              <div class="flex items-start justify-between">
-                <div>
-                  <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Abnormality Cust</p>
-                  <h3 id="kpiAbnormality" class="text-3xl font-black text-blue-600 mt-1">0</h3>
-                  <p class="text-[11px] text-blue-600 font-semibold mt-1">Sedang di Customer &bull; Klik detail</p>
-                </div>
-                <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                  <i data-lucide="truck" class="w-5 h-5"></i>
-                </div>
+              <div class="mt-4 mb-3 flex items-baseline gap-2 relative z-10">
+                <h3 id="kpiRusakHilang" class="text-4xl font-extrabold text-white tabular-nums tracking-tight">0</h3>
+                <span class="text-xs font-semibold text-slate-400">Unit</span>
               </div>
-            </div>
-
-            <div onclick="App.openCardDetail('ng')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('ng');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-rose-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
-              <div class="flex items-start justify-between">
-                <div>
-                  <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Rusak / Hilang</p>
-                  <h3 id="kpiRusakHilang" class="text-3xl font-black text-rose-600 mt-1">0</h3>
-                  <p class="text-[11px] text-slate-500 font-medium mt-1">Total Aset: <button type="button" onclick="event.stopPropagation();App.openCardDetail('total');" class="font-extrabold text-slate-800 underline decoration-dotted hover:text-slate-950"><span id="kpiTotalUnit">0 Unit</span></button></p>
-                </div>
-                <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                  <i data-lucide="alert-octagon" class="w-5 h-5"></i>
-                </div>
+              <div class="flex items-center justify-between relative z-10">
+                <button type="button" onclick="event.stopPropagation();App.openCardDetail('total');" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#F22B00]/15 hover:bg-[#F22B00]/25 text-[#F22B00] border border-[#F22B00]/30 transition">
+                  TOTAL: <span id="kpiTotalUnit">0 Unit</span>
+                </button>
+                <span class="text-[11px] text-slate-400 font-medium">Klik detail &rarr;</span>
               </div>
+              <i data-lucide="alert-octagon" class="w-16 h-16 text-rose-400/10 absolute right-3 bottom-3 pointer-events-none"></i>
             </div>
           </div>
 
-          <!-- Sebaran Hasil Stock Opname Per Station (Plant-1 & Plant-2) + SLA Abnormality -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-3">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Posisi Opname Plant-1
-                </h3>
-                <span class="text-[10px] font-bold text-slate-400">Hasil Opname Terakhir</span>
+          <!-- BARIS 2: 2-COLUMN POSISI OPNAME SPLIT PANEL (PLANT-1 & PLANT-2) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Panel Opname Plant-1 -->
+            <div class="bg-[#1E2530] rounded-xl border border-slate-700/70 p-4 sm:p-5 shadow-lg shadow-black/20">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Posisi Opname</h3>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span class="text-xs font-bold text-slate-300">Plant-1</span>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-400 bg-[#161B22] border border-slate-700/80 px-2.5 py-1 rounded-lg">KBI-1 Live</span>
               </div>
-              <div id="breakdownPlant1" class="space-y-2"></div>
+              <div id="breakdownPlant1"></div>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-3">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Posisi Opname Plant-2
-                </h3>
-                <span class="text-[10px] font-bold text-slate-400">Hasil Opname Terakhir</span>
+            <!-- Panel Opname Plant-2 -->
+            <div class="bg-[#1E2530] rounded-xl border border-slate-700/70 p-4 sm:p-5 shadow-lg shadow-black/20">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Posisi Opname</h3>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                    <span class="text-xs font-bold text-slate-300">Plant-2</span>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-400 bg-[#161B22] border border-slate-700/80 px-2.5 py-1 rounded-lg">KBI-2 Live</span>
               </div>
-              <div id="breakdownPlant2" class="space-y-2"></div>
-            </div>
-
-            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-3">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-sm font-extrabold text-rose-600 flex items-center gap-2">
-                  <i data-lucide="clock-alert" class="w-4 h-4"></i> Abnormality di Customer
-                </h3>
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-50 text-rose-600">Monitor SLA</span>
-              </div>
-              <div id="abnormalityWarningList" class="space-y-2.5 max-h-56 overflow-y-auto"></div>
+              <div id="breakdownPlant2"></div>
             </div>
           </div>
 
-          <!-- Tabel Monitoring Real-time -->
-          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <!-- BARIS 3: TABEL MONITORING REAL-TIME -->
+          <div class="bg-[#1E2530] rounded-xl border border-slate-700/70 p-4 sm:p-5 shadow-lg shadow-black/20 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="App.setMonitorPlantFilter('ALL')" id="filterPlant-ALL" class="h-9 px-3.5 rounded-xl font-extrabold text-xs bg-slate-900 text-white shadow-xs transition">Semua Plant</button>
-                <button onclick="App.setMonitorPlantFilter('Plant-1')" id="filterPlant-Plant-1" class="h-9 px-3.5 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">KBI Plant-1</button>
-                <button onclick="App.setMonitorPlantFilter('Plant-2')" id="filterPlant-Plant-2" class="h-9 px-3.5 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">KBI Plant-2</button>
+                <button onclick="App.setMonitorPlantFilter('ALL')" id="filterPlant-ALL" class="h-8 px-3.5 rounded-lg font-bold text-xs bg-[#F22B00] text-white shadow-xs transition">Semua Plant</button>
+                <button onclick="App.setMonitorPlantFilter('Plant-1')" id="filterPlant-Plant-1" class="h-8 px-3.5 rounded-lg font-semibold text-xs bg-[#161B22] text-slate-300 border border-slate-700 hover:border-slate-500 transition">KBI Plant-1</button>
+                <button onclick="App.setMonitorPlantFilter('Plant-2')" id="filterPlant-Plant-2" class="h-8 px-3.5 rounded-lg font-semibold text-xs bg-[#161B22] text-slate-300 border border-slate-700 hover:border-slate-500 transition">KBI Plant-2</button>
               </div>
 
               <div class="flex items-center gap-2 w-full lg:w-auto">
-                <select id="monitorStatusFilter" onchange="App.renderMonitorPage()" class="h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+                <select id="monitorStatusFilter" onchange="App.renderMonitorPage()" class="h-9 px-3 bg-[#161B22] border border-slate-700 rounded-lg text-xs font-semibold text-slate-200 focus:outline-none focus:border-slate-500">
                   <option value="">Semua Status</option>
                   <option value="Normal">Normal (In-Plant)</option>
                   <option value="Abnormality">Abnormality Customer</option>
-                  <option value="Rusak">Rusak</option>
+                  <option value="Rusak">Rusak / Repair</option>
                   <option value="Hilang">Hilang</option>
                 </select>
-                <input type="text" id="monitorSearchInput" onkeyup="App.renderMonitorPage()" class="flex-1 lg:w-64 h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" placeholder="Cari ID Packaging / Lokasi...">
+                <input type="text" id="monitorSearchInput" onkeyup="App.renderMonitorPage()" class="flex-1 lg:w-64 h-9 px-3.5 bg-[#161B22] border border-slate-700 rounded-lg text-xs font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-slate-500" placeholder="Cari ID Packaging / Lokasi...">
               </div>
             </div>
 
             <div class="overflow-x-auto max-h-[460px]">
               <table class="w-full text-left text-xs">
-                <thead class="sticky top-0 bg-slate-50 text-slate-500 uppercase font-extrabold border-b border-slate-200 z-10">
+                <thead class="sticky top-0 bg-[#1E2530] text-slate-400 font-semibold border-b border-slate-700/80 z-10">
                   <tr>
                     <th class="py-3 px-3">ID Packaging</th>
                     <th class="py-3 px-2">Tipe</th>
@@ -329,7 +357,7 @@
                     <th class="py-3 px-3">Durasi</th>
                   </tr>
                 </thead>
-                <tbody id="monitorTableBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+                <tbody id="monitorTableBody" class="divide-y divide-slate-800/80 font-medium text-slate-200"></tbody>
               </table>
             </div>
           </div>
@@ -339,45 +367,45 @@
         <!-- MENU 2: SCAN PACKAGING (TRANSFER PLANT & ABNORMALITY CUSTOMER)  -->
         <!-- =============================================================== -->
         <section id="section-scanner" class="app-section hidden max-w-xl mx-auto space-y-4">
-          <div id="txSetupCard" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-5">
-            <div class="border-b border-slate-100 pb-3">
-              <h3 class="text-sm font-extrabold text-slate-900">1. Pilih Jenis Transaksi Packaging</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5">Hanya untuk transfer antar-plant (Plant-1 ⇄ Plant-2) atau abnormality ke customer</p>
+          <div id="txSetupCard" class="bg-[#1E2530] p-5 sm:p-6 rounded-2xl border border-slate-700/70 shadow-lg space-y-5">
+            <div class="border-b border-slate-700/70 pb-3">
+              <h3 class="text-sm font-extrabold text-white">1. Pilih Jenis Transaksi Packaging</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Transfer antar-plant (Plant-1 ⇄ Plant-2) atau abnormality ke customer</p>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
-              <button type="button" onclick="App.selectTransactionAction('Transfer ke Plant-2')" data-tx="Transfer ke Plant-2" class="tx-action-btn transfer-p1-to-p2 h-22 p-3 rounded-2xl border-2 font-extrabold text-xs flex flex-col items-center justify-center gap-1 transition">
-                <span class="px-2 py-0.5 rounded-full text-[10px] bg-blue-100 text-blue-800">P1 ➔ P2</span>
-                <span class="flex items-center gap-1"><i data-lucide="arrow-right-circle" class="w-4 h-4 text-blue-700 shrink-0"></i><span>Ke Plant-2</span></span>
-                <span class="text-[10px] font-semibold opacity-80">Dari Plant-1</span>
+              <button type="button" onclick="App.selectTransactionAction('Transfer ke Plant-2')" data-tx="Transfer ke Plant-2" class="tx-action-btn transfer-p1-to-p2 h-22 p-3 rounded-xl border border-blue-500/40 bg-blue-500/10 text-blue-200 font-extrabold text-xs flex flex-col items-center justify-center gap-1 transition">
+                <span class="px-2 py-0.5 rounded-full text-[10px] bg-blue-500/20 text-blue-300">P1 ➔ P2</span>
+                <span class="flex items-center gap-1"><i data-lucide="arrow-right-circle" class="w-4 h-4 text-blue-400 shrink-0"></i><span>Ke Plant-2</span></span>
+                <span class="text-[10px] font-medium opacity-75">Dari Plant-1</span>
               </button>
-              <button type="button" onclick="App.selectTransactionAction('Transfer ke Plant-1')" data-tx="Transfer ke Plant-1" class="tx-action-btn transfer-p2-to-p1 h-22 p-3 rounded-2xl border-2 font-extrabold text-xs flex flex-col items-center justify-center gap-1 transition">
-                <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800">P2 ➔ P1</span>
-                <span class="flex items-center gap-1"><i data-lucide="arrow-left-circle" class="w-4 h-4 text-emerald-700 shrink-0"></i><span>Ke Plant-1</span></span>
-                <span class="text-[10px] font-semibold opacity-80">Dari Plant-2</span>
+              <button type="button" onclick="App.selectTransactionAction('Transfer ke Plant-1')" data-tx="Transfer ke Plant-1" class="tx-action-btn transfer-p2-to-p1 h-22 p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-200 font-extrabold text-xs flex flex-col items-center justify-center gap-1 transition">
+                <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300">P2 ➔ P1</span>
+                <span class="flex items-center gap-1"><i data-lucide="arrow-left-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Ke Plant-1</span></span>
+                <span class="text-[10px] font-medium opacity-75">Dari Plant-2</span>
               </button>
-              <button type="button" onclick="App.selectTransactionAction('Abnormality Customer')" data-tx="Abnormality Customer" class="tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
-                <i data-lucide="truck" class="w-5 h-5 text-blue-600"></i>
+              <button type="button" onclick="App.selectTransactionAction('Abnormality Customer')" data-tx="Abnormality Customer" class="tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
+                <i data-lucide="truck" class="w-5 h-5 text-blue-400"></i>
                 <span>Abnormality Customer</span>
               </button>
-              <button type="button" onclick="App.selectTransactionAction('Kembali ke Plant')" data-tx="Kembali ke Plant" class="tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
-                <i data-lucide="warehouse" class="w-5 h-5 text-teal-600"></i>
+              <button type="button" onclick="App.selectTransactionAction('Kembali ke Plant')" data-tx="Kembali ke Plant" class="tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
+                <i data-lucide="warehouse" class="w-5 h-5 text-teal-400"></i>
                 <span>Kembali dari Customer</span>
               </button>
-              <button type="button" onclick="App.selectTransactionAction('Rusak')" data-tx="Rusak" class="tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
-                <i data-lucide="wrench" class="w-5 h-5 text-amber-600"></i>
+              <button type="button" onclick="App.selectTransactionAction('Rusak')" data-tx="Rusak" class="tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
+                <i data-lucide="wrench" class="w-5 h-5 text-amber-400"></i>
                 <span>Laporkan Rusak</span>
               </button>
-              <button type="button" onclick="App.selectTransactionAction('Hilang')" data-tx="Hilang" class="tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
-                <i data-lucide="help-circle" class="w-5 h-5 text-rose-600"></i>
+              <button type="button" onclick="App.selectTransactionAction('Hilang')" data-tx="Hilang" class="tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
+                <i data-lucide="help-circle" class="w-5 h-5 text-rose-400"></i>
                 <span>Laporkan Hilang</span>
               </button>
             </div>
 
             <!-- Input Customer saat Abnormality -->
-            <div id="txCustomerWrapper" class="hidden bg-blue-50/70 p-3.5 rounded-2xl border border-blue-200 space-y-1.5">
-              <label for="txCustomerInput" class="block text-[11px] font-extrabold text-blue-900 uppercase">Nama Customer Tujuan Abnormality</label>
-              <input type="text" id="txCustomerInput" list="customerSuggestions" class="w-full h-11 px-3.5 bg-white border border-blue-200 rounded-xl text-xs font-bold text-slate-900" placeholder="Ketik / pilih nama customer...">
+            <div id="txCustomerWrapper" class="hidden bg-blue-500/10 p-3.5 rounded-xl border border-blue-500/30 space-y-1.5">
+              <label for="txCustomerInput" class="block text-[11px] font-extrabold text-blue-300 uppercase">Nama Customer Tujuan Abnormality</label>
+              <input type="text" id="txCustomerInput" list="customerSuggestions" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white" placeholder="Ketik / pilih nama customer...">
               <datalist id="customerSuggestions">
                 <option value="PT. ADM Sunter">
                 <option value="PT. Honda Prospect Motor">
@@ -388,76 +416,76 @@
             </div>
 
             <!-- Pilihan Plant Penerima saat Kembali dari Customer -->
-            <div id="txReturnPlantWrapper" class="hidden bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200 space-y-1.5">
-              <label for="txReturnPlantSelect" class="block text-[11px] font-extrabold text-emerald-900 uppercase">Diterima Kembali di Plant</label>
-              <select id="txReturnPlantSelect" class="w-full h-11 px-3.5 bg-white border border-emerald-200 rounded-xl text-xs font-bold text-slate-900">
+            <div id="txReturnPlantWrapper" class="hidden bg-emerald-500/10 p-3.5 rounded-xl border border-emerald-500/30 space-y-1.5">
+              <label for="txReturnPlantSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase">Diterima Kembali di Plant</label>
+              <select id="txReturnPlantSelect" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
                 <option value="Plant-1">KBI Plant-1</option>
                 <option value="Plant-2">KBI Plant-2</option>
               </select>
             </div>
 
             <div>
-              <label for="txNotesInput" class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Catatan Transaksi (Opsional)</label>
-              <input type="text" id="txNotesInput" class="w-full h-11 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium" placeholder="Contoh: Surat jalan #123 / Alasan abnormality...">
+              <label for="txNotesInput" class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">Catatan Transaksi (Opsional)</label>
+              <input type="text" id="txNotesInput" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-medium text-white" placeholder="Contoh: Surat jalan #123 / Alasan abnormality...">
             </div>
 
-            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
-              <span class="block text-[11px] font-extrabold text-slate-600 uppercase">Mode Kamera Setelah Scan</span>
+            <div class="bg-[#161B22] p-3.5 rounded-xl border border-slate-700/80 space-y-2">
+              <span class="block text-[11px] font-extrabold text-slate-400 uppercase">Mode Kamera Setelah Scan</span>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="App.setTxScanBehavior('single')" id="btnTxSingle" class="h-10 px-3 rounded-xl font-extrabold text-xs bg-slate-900 text-white flex items-center justify-center gap-1.5 transition">
+                <button type="button" onclick="App.setTxScanBehavior('single')" id="btnTxSingle" class="h-10 px-3 rounded-lg font-extrabold text-xs bg-[#F22B00] text-white flex items-center justify-center gap-1.5 transition">
                   1x Scan (Auto-Tutup)
                 </button>
-                <button type="button" onclick="App.setTxScanBehavior('batch')" id="btnTxBatch" class="h-10 px-3 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1.5 transition">
+                <button type="button" onclick="App.setTxScanBehavior('batch')" id="btnTxBatch" class="h-10 px-3 rounded-lg font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5 transition">
                   Mode Batch (Terus)
                 </button>
               </div>
             </div>
 
-            <button onclick="App.startTransactionScan()" class="w-full h-12 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
-              <i data-lucide="qr-code" class="w-4 h-4 text-[#F22B00]"></i> Buka Scanner QR
+            <button onclick="App.startTransactionScan()" class="w-full h-12 bg-[#F22B00] hover:bg-[#d92600] text-white font-extrabold rounded-xl shadow-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
+              <i data-lucide="qr-code" class="w-4 h-4"></i> Buka Scanner QR
             </button>
           </div>
 
           <!-- Scanner Aktif Transaksi Harian -->
           <div id="txScannerCard" class="hidden space-y-4">
-            <div class="bg-slate-900 text-white p-4 rounded-2xl flex items-center justify-between gap-3">
+            <div class="bg-[#11161D] border border-slate-700/80 text-white p-4 rounded-xl flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <p class="text-[10px] text-emerald-400 font-extrabold uppercase">Transaksi Aktif</p>
                 <h3 id="txActiveBannerTitle" class="text-sm font-extrabold truncate">-</h3>
               </div>
-              <button onclick="App.stopTransactionScan()" class="h-9 px-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl shrink-0">Selesai / Ganti</button>
+              <button onclick="App.stopTransactionScan()" class="h-9 px-3 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg shrink-0">Selesai / Ganti</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
-              <button type="button" onclick="App.switchTxInputMode('camera')" id="tabTxCam" class="h-11 rounded-xl font-extrabold text-xs bg-white text-slate-900 shadow-xs flex items-center justify-center gap-2">
+            <div class="grid grid-cols-2 gap-2 bg-[#161B22] border border-slate-800 p-1.5 rounded-xl">
+              <button type="button" onclick="App.switchTxInputMode('camera')" id="tabTxCam" class="h-10 rounded-lg font-extrabold text-xs bg-[#262F3D] text-white shadow-xs flex items-center justify-center gap-2">
                 <i data-lucide="camera" class="w-4 h-4"></i> Kamera HP
               </button>
-              <button type="button" onclick="App.switchTxInputMode('manual')" id="tabTxManual" class="h-11 rounded-xl font-bold text-xs text-slate-500 flex items-center justify-center gap-2">
+              <button type="button" onclick="App.switchTxInputMode('manual')" id="tabTxManual" class="h-10 rounded-lg font-bold text-xs text-slate-400 flex items-center justify-center gap-2">
                 <i data-lucide="keyboard" class="w-4 h-4"></i> Manual / Laser
               </button>
             </div>
 
-            <div id="txCameraBox" class="bg-white p-4 rounded-3xl border border-slate-200 space-y-3">
-              <div id="txCamAlert" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center space-y-2.5">
-                <p class="text-xs font-bold text-amber-900">Kamera langsung tidak tersedia / izin ditolak.</p>
-                <button type="button" onclick="document.getElementById('txPhotoFile').click()" class="h-11 px-4 bg-slate-900 text-white font-extrabold rounded-xl text-xs inline-flex items-center gap-2">
-                  <i data-lucide="camera" class="w-4 h-4 text-amber-400"></i> Foto QR via Kamera HP
+            <div id="txCameraBox" class="bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-3">
+              <div id="txCamAlert" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-center space-y-2.5">
+                <p class="text-xs font-bold text-amber-300">Kamera langsung tidak tersedia / izin ditolak.</p>
+                <button type="button" onclick="document.getElementById('txPhotoFile').click()" class="h-10 px-4 bg-[#F22B00] text-white font-extrabold rounded-xl text-xs inline-flex items-center gap-2">
+                  <i data-lucide="camera" class="w-4 h-4"></i> Foto QR via Kamera HP
                 </button>
               </div>
 
-              <div id="txViewport" class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-square max-h-[320px] mx-auto border border-slate-800">
+              <div id="txViewport" class="relative rounded-xl overflow-hidden bg-slate-950 aspect-square max-h-[320px] mx-auto border border-slate-700">
                 <video id="txVideoEl" class="w-full h-full object-cover" playsinline muted autoplay></video>
                 <canvas id="txCanvasEl" class="hidden"></canvas>
                 <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div class="w-52 h-52 border-2 border-emerald-400 rounded-2xl relative shadow-[0_0_0_9999px_rgba(2,6,23,0.45)]">
+                  <div class="w-52 h-52 border-2 border-emerald-400 rounded-2xl relative shadow-[0_0_0_9999px_rgba(2,6,23,0.55)]">
                     <div class="scanner-laser absolute left-2 right-2 h-0.5 bg-emerald-400"></div>
                   </div>
                 </div>
                 <div class="absolute top-3 left-3">
-                  <span id="txCamStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 text-emerald-400 text-[10px] font-extrabold">KAMERA AKTIF</span>
+                  <span id="txCamStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 text-emerald-400 text-[10px] font-extrabold">KAMERA AKTIF</span>
                 </div>
                 <div class="absolute bottom-3 right-3">
-                  <button type="button" onclick="App.toggleTxTorch()" class="h-9 px-3 bg-slate-900/80 text-white border border-white/15 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <button type="button" onclick="App.toggleTxTorch()" class="h-9 px-3 bg-slate-950/85 text-white border border-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5">
                     <i data-lucide="flashlight" class="w-3.5 h-3.5 text-amber-400"></i> <span id="txTorchLabel">Senter: OFF</span>
                   </button>
                 </div>
@@ -465,18 +493,18 @@
               <input type="file" id="txPhotoFile" accept="image/*" capture="environment" class="hidden" onchange="App.handleTxPhoto(event)">
             </div>
 
-            <div id="txManualBox" class="hidden bg-white p-4 rounded-3xl border border-slate-200 space-y-3">
-              <label for="txManualInput" class="block text-[11px] font-bold text-slate-500 uppercase">Input / Scan Barcode ID Packaging</label>
+            <div id="txManualBox" class="hidden bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-3">
+              <label for="txManualInput" class="block text-[11px] font-bold text-slate-400 uppercase">Input / Scan Barcode ID Packaging</label>
               <div class="flex gap-2">
-                <input type="text" id="txManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualTx();}" class="flex-1 h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-black uppercase" placeholder="Contoh: RACK-DAISHA-001">
-                <button type="button" onclick="App.submitManualTx()" class="h-12 px-4 bg-emerald-600 text-white font-bold rounded-xl text-xs">Simpan</button>
+                <input type="text" id="txManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualTx();}" class="flex-1 h-11 px-4 bg-[#161B22] border border-slate-700 rounded-xl text-sm font-black text-white uppercase" placeholder="Contoh: RACK-DAISHA-001">
+                <button type="button" onclick="App.submitManualTx()" class="h-11 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs">Simpan</button>
               </div>
             </div>
 
-            <div class="bg-white p-4 rounded-3xl border border-slate-200 space-y-3">
+            <div class="bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-3">
               <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold text-slate-900">Tersimpan di Sesi Ini</h4>
-                <span id="txSessionCount" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">0 Unit</span>
+                <h4 class="text-xs font-extrabold text-white">Tersimpan di Sesi Ini</h4>
+                <span id="txSessionCount" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-extrabold">0 Unit</span>
               </div>
               <div id="txHistoryList" class="space-y-2 max-h-52 overflow-y-auto"></div>
             </div>
@@ -487,102 +515,102 @@
         <!-- MENU 3: STOCK OPNAME (DETAIL STATION PER PLANT)                 -->
         <!-- =============================================================== -->
         <section id="section-opname" class="app-section hidden max-w-2xl mx-auto space-y-4">
-          <div id="opnameSetupCard" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-5">
-            <div class="border-b border-slate-100 pb-3">
-              <h3 class="text-sm font-extrabold text-slate-900">Sesi Stock Opname Packaging WIP</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5">Pilih Plant dan Station detail (Empty Area, Storage WIP, Storage FG, Part NG) yang akan dihitung fisiknya</p>
+          <div id="opnameSetupCard" class="bg-[#1E2530] p-5 sm:p-6 rounded-2xl border border-slate-700/70 shadow-lg space-y-5">
+            <div class="border-b border-slate-700/70 pb-3">
+              <h3 class="text-sm font-extrabold text-white">Sesi Stock Opname Packaging WIP</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Pilih Plant dan Station detail (Empty Area, Storage WIP, Storage FG, Part NG) yang akan dihitung fisiknya</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="opnamePlantSelect" class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Pilih Plant</label>
-                <select id="opnamePlantSelect" onchange="App.populateOpnameStations()" class="w-full h-12 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-slate-900">
+                <label for="opnamePlantSelect" class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">Pilih Plant</label>
+                <select id="opnamePlantSelect" onchange="App.populateOpnameStations()" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-extrabold text-white">
                   <option value="Plant-1">KBI Plant-1</option>
                   <option value="Plant-2">KBI Plant-2</option>
                 </select>
               </div>
               <div>
-                <label for="opnameStationSelect" class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Pilih Station / Area WIP</label>
-                <select id="opnameStationSelect" class="w-full h-12 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-slate-900"></select>
+                <label for="opnameStationSelect" class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">Pilih Station / Area WIP</label>
+                <select id="opnameStationSelect" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-extrabold text-white"></select>
               </div>
             </div>
 
-            <button onclick="App.startOpnameSession()" class="w-full h-12 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
-              <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i> Mulai Scan Stock Opname
+            <button onclick="App.startOpnameSession()" class="w-full h-12 bg-[#F22B00] hover:bg-[#d92600] text-white font-extrabold rounded-xl shadow-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i> Mulai Scan Stock Opname
             </button>
           </div>
 
           <!-- Scanner Aktif Stock Opname -->
           <div id="opnameActiveCard" class="hidden space-y-4">
-            <div class="bg-indigo-950 text-white p-4 rounded-2xl flex items-center justify-between gap-3">
+            <div class="bg-[#11161D] border border-slate-700/80 text-white p-4 rounded-xl flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-[10px] text-indigo-300 font-extrabold uppercase">Sesi Opname Aktif</p>
+                <p class="text-[10px] text-indigo-400 font-extrabold uppercase">Sesi Opname Aktif</p>
                 <h3 id="opnameSessionTitle" class="text-sm font-extrabold truncate">-</h3>
               </div>
-              <button onclick="App.finishOpnameSession()" class="h-9 px-3.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold rounded-xl shrink-0">Selesai Opname</button>
+              <button onclick="App.finishOpnameSession()" class="h-9 px-3.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold rounded-lg shrink-0">Selesai Opname</button>
             </div>
 
             <!-- Alert Selisih Lokasi saat Opname -->
-            <div id="opnameMismatchAlert" class="hidden bg-amber-50 border-2 border-amber-400 p-4 rounded-2xl space-y-3">
+            <div id="opnameMismatchAlert" class="hidden bg-amber-500/10 border border-amber-500/50 p-4 rounded-xl space-y-3">
               <div class="flex items-start gap-2.5">
-                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
                 <div>
-                  <h4 class="text-xs font-extrabold text-amber-950">Terdeteksi Selisih Posisi Sistem vs Fisik!</h4>
-                  <p id="opnameMismatchText" class="text-xs text-amber-800 mt-1 leading-relaxed"></p>
+                  <h4 class="text-xs font-extrabold text-amber-300">Terdeteksi Selisih Posisi Sistem vs Fisik!</h4>
+                  <p id="opnameMismatchText" class="text-xs text-amber-200/90 mt-1 leading-relaxed"></p>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="App.dismissOpnameMismatch()" class="h-10 bg-white border border-amber-300 text-amber-900 font-bold rounded-xl text-xs">Abaikan</button>
-                <button onclick="App.confirmOpnameMismatchSync()" class="h-10 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-xl text-xs">Sinkronkan ke Lokasi Ini</button>
+                <button onclick="App.dismissOpnameMismatch()" class="h-10 bg-[#161B22] border border-slate-700 text-slate-200 font-bold rounded-xl text-xs">Abaikan</button>
+                <button onclick="App.confirmOpnameMismatchSync()" class="h-10 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold rounded-xl text-xs">Sinkronkan ke Lokasi Ini</button>
               </div>
             </div>
 
             <!-- Ringkasan Rekonsiliasi Real-time -->
             <div class="grid grid-cols-3 gap-3">
-              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 text-center">
+              <div class="bg-[#1E2530] p-3.5 rounded-xl border border-slate-700/70 text-center">
                 <p class="text-[10px] font-bold text-slate-400 uppercase">Ter-Scan Fisik</p>
-                <p id="opStatScanned" class="text-2xl font-black text-emerald-600 mt-0.5">0</p>
+                <p id="opStatScanned" class="text-2xl font-black text-emerald-400 mt-0.5 tabular-nums">0</p>
               </div>
-              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 text-center">
+              <div class="bg-[#1E2530] p-3.5 rounded-xl border border-slate-700/70 text-center">
                 <p class="text-[10px] font-bold text-slate-400 uppercase">Tercatat Sistem</p>
-                <p id="opStatExpected" class="text-2xl font-black text-slate-900 mt-0.5">0</p>
+                <p id="opStatExpected" class="text-2xl font-black text-white mt-0.5 tabular-nums">0</p>
               </div>
-              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 text-center">
+              <div class="bg-[#1E2530] p-3.5 rounded-xl border border-slate-700/70 text-center">
                 <p class="text-[10px] font-bold text-slate-400 uppercase">Belum Ter-Scan</p>
-                <p id="opStatMissing" class="text-2xl font-black text-rose-600 mt-0.5">0</p>
+                <p id="opStatMissing" class="text-2xl font-black text-rose-400 mt-0.5 tabular-nums">0</p>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
-              <button type="button" onclick="App.switchOpnameInputMode('camera')" id="tabOpCam" class="h-11 rounded-xl font-extrabold text-xs bg-white text-slate-900 shadow-xs flex items-center justify-center gap-2">
+            <div class="grid grid-cols-2 gap-2 bg-[#161B22] border border-slate-800 p-1.5 rounded-xl">
+              <button type="button" onclick="App.switchOpnameInputMode('camera')" id="tabOpCam" class="h-10 rounded-lg font-extrabold text-xs bg-[#262F3D] text-white shadow-xs flex items-center justify-center gap-2">
                 <i data-lucide="camera" class="w-4 h-4"></i> Kamera HP
               </button>
-              <button type="button" onclick="App.switchOpnameInputMode('manual')" id="tabOpManual" class="h-11 rounded-xl font-bold text-xs text-slate-500 flex items-center justify-center gap-2">
+              <button type="button" onclick="App.switchOpnameInputMode('manual')" id="tabOpManual" class="h-10 rounded-lg font-bold text-xs text-slate-400 flex items-center justify-center gap-2">
                 <i data-lucide="keyboard" class="w-4 h-4"></i> Manual / Laser
               </button>
             </div>
 
-            <div id="opCameraBox" class="bg-white p-4 rounded-3xl border border-slate-200 space-y-3">
-              <div id="opCamAlert" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center space-y-2.5">
-                <p class="text-xs font-bold text-amber-900">Kamera langsung tidak tersedia / izin ditolak.</p>
-                <button type="button" onclick="document.getElementById('opPhotoFile').click()" class="h-11 px-4 bg-slate-900 text-white font-extrabold rounded-xl text-xs inline-flex items-center gap-2">
-                  <i data-lucide="camera" class="w-4 h-4 text-amber-400"></i> Foto QR via Kamera HP
+            <div id="opCameraBox" class="bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-3">
+              <div id="opCamAlert" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-center space-y-2.5">
+                <p class="text-xs font-bold text-amber-300">Kamera langsung tidak tersedia / izin ditolak.</p>
+                <button type="button" onclick="document.getElementById('opPhotoFile').click()" class="h-10 px-4 bg-[#F22B00] text-white font-extrabold rounded-xl text-xs inline-flex items-center gap-2">
+                  <i data-lucide="camera" class="w-4 h-4"></i> Foto QR via Kamera HP
                 </button>
               </div>
 
-              <div id="opViewport" class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-square max-h-[300px] mx-auto border border-slate-800">
+              <div id="opViewport" class="relative rounded-xl overflow-hidden bg-slate-950 aspect-square max-h-[300px] mx-auto border border-slate-700">
                 <video id="opVideoEl" class="w-full h-full object-cover" playsinline muted autoplay></video>
                 <canvas id="opCanvasEl" class="hidden"></canvas>
                 <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div class="w-52 h-52 border-2 border-emerald-400 rounded-2xl relative shadow-[0_0_0_9999px_rgba(2,6,23,0.45)]">
+                  <div class="w-52 h-52 border-2 border-emerald-400 rounded-2xl relative shadow-[0_0_0_9999px_rgba(2,6,23,0.55)]">
                     <div class="scanner-laser absolute left-2 right-2 h-0.5 bg-emerald-400"></div>
                   </div>
                 </div>
                 <div class="absolute top-3 left-3">
-                  <span id="opCamStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 text-emerald-400 text-[10px] font-extrabold">KAMERA AKTIF</span>
+                  <span id="opCamStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 text-emerald-400 text-[10px] font-extrabold">KAMERA AKTIF</span>
                 </div>
                 <div class="absolute bottom-3 right-3">
-                  <button type="button" onclick="App.toggleOpnameTorch()" class="h-9 px-3 bg-slate-900/80 text-white border border-white/15 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <button type="button" onclick="App.toggleOpnameTorch()" class="h-9 px-3 bg-slate-950/85 text-white border border-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5">
                     <i data-lucide="flashlight" class="w-3.5 h-3.5 text-amber-400"></i> <span id="opTorchLabel">Senter: OFF</span>
                   </button>
                 </div>
@@ -590,22 +618,22 @@
               <input type="file" id="opPhotoFile" accept="image/*" capture="environment" class="hidden" onchange="App.handleOpnamePhoto(event)">
             </div>
 
-            <div id="opManualBox" class="hidden bg-white p-4 rounded-3xl border border-slate-200 space-y-3">
-              <label for="opManualInput" class="block text-[11px] font-bold text-slate-500 uppercase">Input / Scan ID Packaging Opname</label>
+            <div id="opManualBox" class="hidden bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-3">
+              <label for="opManualInput" class="block text-[11px] font-bold text-slate-400 uppercase">Input / Scan ID Packaging Opname</label>
               <div class="flex gap-2">
-                <input type="text" id="opManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualOpname();}" class="flex-1 h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-black uppercase" placeholder="Contoh: RACK-DAISHA-001">
-                <button type="button" onclick="App.submitManualOpname()" class="h-12 px-4 bg-indigo-600 text-white font-bold rounded-xl text-xs">Verifikasi</button>
+                <input type="text" id="opManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualOpname();}" class="flex-1 h-11 px-4 bg-[#161B22] border border-slate-700 rounded-xl text-sm font-black text-white uppercase" placeholder="Contoh: RACK-DAISHA-001">
+                <button type="button" onclick="App.submitManualOpname()" class="h-11 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs">Verifikasi</button>
               </div>
             </div>
 
             <!-- Daftar Cocok vs Belum Ter-Scan -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="bg-white p-4 rounded-3xl border border-slate-200 space-y-2.5">
-                <h4 class="text-xs font-extrabold text-emerald-700">✓ Sudah Ter-Scan Fisik</h4>
+              <div class="bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-2.5">
+                <h4 class="text-xs font-extrabold text-emerald-400">✓ Sudah Ter-Scan Fisik</h4>
                 <div id="opScannedList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
               </div>
-              <div class="bg-white p-4 rounded-3xl border border-slate-200 space-y-2.5">
-                <h4 class="text-xs font-extrabold text-rose-600">! Belum Ter-Scan (Selisih Kurang)</h4>
+              <div class="bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-2.5">
+                <h4 class="text-xs font-extrabold text-rose-400">! Belum Ter-Scan (Selisih Kurang)</h4>
                 <div id="opMissingList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
               </div>
             </div>
@@ -617,45 +645,45 @@
         <!-- =============================================================== -->
         <section id="section-master" class="app-section hidden space-y-5">
           <div class="flex gap-2 overflow-x-auto pb-1">
-            <button onclick="App.switchMasterTab('packaging')" id="mTab-packaging" class="h-10 px-4 rounded-xl font-extrabold text-xs bg-slate-900 text-white shadow-xs shrink-0">Master Packaging & Cetak QR</button>
-            <button onclick="App.switchMasterTab('station')" id="mTab-station" class="h-10 px-4 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 shrink-0">Master Station Opname</button>
-            <button onclick="App.switchMasterTab('user')" id="mTab-user" class="h-10 px-4 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 shrink-0">Master User</button>
+            <button onclick="App.switchMasterTab('packaging')" id="mTab-packaging" class="h-9 px-4 rounded-xl font-extrabold text-xs bg-[#F22B00] text-white shadow-xs shrink-0">Master Packaging & Cetak QR</button>
+            <button onclick="App.switchMasterTab('station')" id="mTab-station" class="h-9 px-4 rounded-xl font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 shrink-0">Master Station Opname</button>
+            <button onclick="App.switchMasterTab('user')" id="mTab-user" class="h-9 px-4 rounded-xl font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 shrink-0">Master User</button>
           </div>
 
           <!-- Sub-Tab 1: Master Packaging -->
-          <div id="mView-packaging" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 space-y-3.5 h-fit">
-              <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Registrasi Packaging Baru</h3>
+          <div id="mView-packaging" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 space-y-3.5 h-fit">
+              <h3 class="text-sm font-extrabold text-white border-b border-slate-700/70 pb-3">Registrasi Packaging Baru</h3>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tipe Packaging</label>
-                <input type="text" id="newPackType" onkeyup="App.updateAutoPackagingId()" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold uppercase" placeholder="Contoh: RACK-DAISHA">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Tipe Packaging</label>
+                <input type="text" id="newPackType" onkeyup="App.updateAutoPackagingId()" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white uppercase" placeholder="Contoh: RACK-DAISHA">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">ID Packaging</label>
-                <input type="text" id="newPackId" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold uppercase" placeholder="RACK-DAISHA-001">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ID Packaging</label>
+                <input type="text" id="newPackId" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-extrabold text-white uppercase" placeholder="RACK-DAISHA-001">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Plant Penempatan Awal</label>
-                <select id="newPackPlant" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Plant Penempatan Awal</label>
+                <select id="newPackPlant" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
                   <option value="Plant-1">KBI Plant-1</option>
                   <option value="Plant-2">KBI Plant-2</option>
                 </select>
               </div>
-              <button onclick="App.handleAddPackaging()" class="w-full h-11 bg-slate-900 text-white font-extrabold rounded-xl text-xs">Simpan Packaging</button>
+              <button onclick="App.handleAddPackaging()" class="w-full h-10 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl text-xs">Simpan Packaging</button>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 lg:col-span-2 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <h3 class="text-sm font-extrabold text-slate-900">Daftar Packaging Terdaftar</h3>
-                <button onclick="App.printSelectedQrLabels()" class="h-10 px-4 bg-[#F22B00] hover:bg-red-700 text-white font-bold text-xs rounded-xl flex items-center gap-2">
+            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 lg:col-span-2 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/70 pb-3">
+                <h3 class="text-sm font-extrabold text-white">Daftar Packaging Terdaftar</h3>
+                <button onclick="App.printSelectedQrLabels()" class="h-9 px-4 bg-[#F22B00] hover:bg-[#d92600] text-white font-bold text-xs rounded-xl flex items-center gap-2">
                   <i data-lucide="printer" class="w-4 h-4"></i> Cetak QR Terpilih (<span id="qrSelectedCount">0</span>)
                 </button>
               </div>
               <div class="overflow-x-auto max-h-[420px]">
                 <table class="w-full text-left text-xs">
-                  <thead class="sticky top-0 bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-200">
+                  <thead class="sticky top-0 bg-[#1E2530] text-slate-400 uppercase font-bold border-b border-slate-700/80">
                     <tr>
-                      <th class="py-3 px-3 w-10"><input type="checkbox" onchange="App.toggleAllQrCheckboxes(this)" class="w-4 h-4 accent-slate-900"></th>
+                      <th class="py-3 px-3 w-10"><input type="checkbox" onchange="App.toggleAllQrCheckboxes(this)" class="w-4 h-4 accent-[#F22B00]"></th>
                       <th class="py-3 px-2">ID Packaging</th>
                       <th class="py-3 px-2">Tipe</th>
                       <th class="py-3 px-2">Plant</th>
@@ -663,43 +691,43 @@
                       <th class="py-3 px-3 text-center">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody id="masterPackBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+                  <tbody id="masterPackBody" class="divide-y divide-slate-800/80 font-medium text-slate-200"></tbody>
                 </table>
               </div>
             </div>
           </div>
 
           <!-- Sub-Tab 2: Master Station Opname -->
-          <div id="mView-station" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 space-y-3.5 h-fit">
-              <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Tambah Station Opname</h3>
+          <div id="mView-station" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 space-y-3.5 h-fit">
+              <h3 class="text-sm font-extrabold text-white border-b border-slate-700/70 pb-3">Tambah Station Opname</h3>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">ID Station</label>
-                <input type="text" id="newStationId" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold uppercase" placeholder="STN-P1-05">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ID Station</label>
+                <input type="text" id="newStationId" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white uppercase" placeholder="STN-P1-05">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Plant</label>
-                <select id="newStationPlant" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Plant</label>
+                <select id="newStationPlant" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
                   <option value="Plant-1">Plant-1</option>
                   <option value="Plant-2">Plant-2</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Nama Station WIP</label>
-                <input type="text" id="newStationName" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" placeholder="Empty Area / Storage WIP / Storage FG / Part NG">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Nama Station WIP</label>
+                <input type="text" id="newStationName" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white" placeholder="Empty Area / Storage WIP / Storage FG / Part NG">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Keterangan</label>
-                <input type="text" id="newStationNote" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs" placeholder="Area penyimpanan rak...">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Keterangan</label>
+                <input type="text" id="newStationNote" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs text-white" placeholder="Area penyimpanan rak...">
               </div>
-              <button onclick="App.handleAddStation()" class="w-full h-11 bg-slate-900 text-white font-extrabold rounded-xl text-xs">Simpan Station</button>
+              <button onclick="App.handleAddStation()" class="w-full h-10 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl text-xs">Simpan Station</button>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 lg:col-span-2 space-y-4">
-              <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Daftar Station Stock Opname</h3>
+            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 lg:col-span-2 space-y-4">
+              <h3 class="text-sm font-extrabold text-white border-b border-slate-700/70 pb-3">Daftar Station Stock Opname</h3>
               <div class="overflow-x-auto max-h-[420px]">
                 <table class="w-full text-left text-xs">
-                  <thead class="sticky top-0 bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-200">
+                  <thead class="sticky top-0 bg-[#1E2530] text-slate-400 uppercase font-bold border-b border-slate-700/80">
                     <tr>
                       <th class="py-3 px-3">ID Station</th>
                       <th class="py-3 px-2">Plant</th>
@@ -708,50 +736,50 @@
                       <th class="py-3 px-3 text-center">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody id="masterStationBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+                  <tbody id="masterStationBody" class="divide-y divide-slate-800/80 font-medium text-slate-200"></tbody>
                 </table>
               </div>
             </div>
           </div>
 
           <!-- Sub-Tab 3: Master User -->
-          <div id="mView-user" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 space-y-3.5 h-fit">
-              <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Tambah Pengguna Sistem</h3>
+          <div id="mView-user" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 space-y-3.5 h-fit">
+              <h3 class="text-sm font-extrabold text-white border-b border-slate-700/70 pb-3">Tambah Pengguna Sistem</h3>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">ID User</label>
-                <input type="text" id="newUserId" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold uppercase" placeholder="USR-004">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ID User</label>
+                <input type="text" id="newUserId" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white uppercase" placeholder="USR-004">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Username / NIK</label>
-                <input type="text" id="newUserUsername" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" placeholder="nik_operator">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Username / NIK</label>
+                <input type="text" id="newUserUsername" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white" placeholder="nik_operator">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Role</label>
-                <select id="newUserRole" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Role</label>
+                <select id="newUserRole" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
                   <option value="Operator">Operator (Tanpa Password)</option>
                   <option value="Admin">Admin (Wajib PIN)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">PIN Admin (Kosongkan jika Operator)</label>
-                <input type="password" id="newUserPin" inputmode="numeric" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" placeholder="1234">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">PIN Admin (Kosongkan jika Operator)</label>
+                <input type="password" id="newUserPin" inputmode="numeric" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white" placeholder="1234">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Plant Default</label>
-                <select id="newUserPlant" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Plant Default</label>
+                <select id="newUserPlant" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
                   <option value="Plant-1">Plant-1</option>
                   <option value="Plant-2">Plant-2</option>
                 </select>
               </div>
-              <button onclick="App.handleAddUser()" class="w-full h-11 bg-slate-900 text-white font-extrabold rounded-xl text-xs">Simpan User</button>
+              <button onclick="App.handleAddUser()" class="w-full h-10 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl text-xs">Simpan User</button>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 lg:col-span-2 space-y-4">
-              <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Daftar Akun Pengguna</h3>
+            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 lg:col-span-2 space-y-4">
+              <h3 class="text-sm font-extrabold text-white border-b border-slate-700/70 pb-3">Daftar Akun Pengguna</h3>
               <div class="overflow-x-auto max-h-[420px]">
                 <table class="w-full text-left text-xs">
-                  <thead class="sticky top-0 bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-200">
+                  <thead class="sticky top-0 bg-[#1E2530] text-slate-400 uppercase font-bold border-b border-slate-700/80">
                     <tr>
                       <th class="py-3 px-3">ID</th>
                       <th class="py-3 px-2">Username</th>
@@ -760,7 +788,7 @@
                       <th class="py-3 px-3 text-center">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody id="masterUserBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+                  <tbody id="masterUserBody" class="divide-y divide-slate-800/80 font-medium text-slate-200"></tbody>
                 </table>
               </div>
             </div>
@@ -771,14 +799,14 @@
         <!-- MENU 5: AUDIT LOG PACKAGING                                     -->
         <!-- =============================================================== -->
         <section id="section-logs" class="app-section hidden">
-          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="bg-[#1E2530] p-4 sm:p-5 rounded-xl border border-slate-700/70 shadow-lg space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/70 pb-4">
               <div>
-                <h3 class="text-sm font-extrabold text-slate-900">Audit Log Pergerakan & Stock Opname</h3>
+                <h3 class="text-sm font-extrabold text-white">Audit Log Pergerakan & Stock Opname</h3>
                 <p class="text-[11px] text-slate-400 font-medium">Rekam jejak transfer Plant-1 ⇄ Plant-2, Abnormality Customer & Stock Opname</p>
               </div>
               <div class="flex items-center gap-2">
-                <select id="logTypeFilter" onchange="App.renderAuditLogsTable()" class="h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                <select id="logTypeFilter" onchange="App.renderAuditLogsTable()" class="h-9 px-3 bg-[#161B22] border border-slate-700 rounded-lg text-xs font-bold text-slate-200">
                   <option value="">Semua Aktivitas</option>
                   <option value="Transfer">Transfer Antar-Plant</option>
                   <option value="Abnormality">Abnormality Customer</option>
@@ -786,13 +814,13 @@
                   <option value="Opname">Stock Opname</option>
                   <option value="Rusak">Rusak / Hilang</option>
                 </select>
-                <input type="text" id="logSearchInput" onkeyup="App.renderAuditLogsTable()" class="h-10 px-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" placeholder="Cari ID / Operator...">
+                <input type="text" id="logSearchInput" onkeyup="App.renderAuditLogsTable()" class="h-9 px-3.5 bg-[#161B22] border border-slate-700 rounded-lg text-xs font-bold text-white placeholder-slate-500" placeholder="Cari ID / Operator...">
               </div>
             </div>
 
             <div class="overflow-x-auto max-h-[540px]">
               <table class="w-full text-left text-xs">
-                <thead class="sticky top-0 bg-slate-50 text-slate-500 uppercase font-extrabold border-b border-slate-200">
+                <thead class="sticky top-0 bg-[#1E2530] text-slate-400 uppercase font-bold border-b border-slate-700/80">
                   <tr>
                     <th class="py-3 px-3">Timestamp</th>
                     <th class="py-3 px-2">ID Packaging</th>
@@ -804,7 +832,7 @@
                     <th class="py-3 px-3">Catatan</th>
                   </tr>
                 </thead>
-                <tbody id="auditLogsBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+                <tbody id="auditLogsBody" class="divide-y divide-slate-800/80 font-medium text-slate-200"></tbody>
               </table>
             </div>
           </div>
@@ -813,14 +841,15 @@
       </main>
     </div>
 
-    <footer class="app-footer text-center py-3.5 px-4 mt-8 border-t border-slate-200/70">
-      <span class="footer-line-1">&copy; 2026 &middot; WIP Packaging Control System</span>
-      <span class="footer-line-2">PT. Kyoraku Blowmolding Indonesia</span>
+    <footer class="app-footer text-center py-3.5 px-4 mt-8 border-t border-slate-800/80 text-slate-500 text-[11px]">
+      <span>&copy; 2026 &middot; WIP Packaging Control System</span>
+      <span class="mx-1.5">&bull;</span>
+      <span>PT. Kyoraku Blowmolding Indonesia</span>
     </footer>
   </div>
 
   <!-- MOBILE FLOATING BOTTOM NAVIGATION (< 768px) -->
-  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-40 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(15,23,42,0.06)]"></nav>
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 bg-[#11161D]/95 backdrop-blur-md border-t border-slate-800 z-40 px-2 py-1.5 flex items-center justify-around shadow-[0_-6px_24px_rgba(0,0,0,0.45)]"></nav>
 
   <script type="module" src="/js/app.js"></script>
 </body>
