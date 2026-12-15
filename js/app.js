@@ -168,7 +168,6 @@ function renderNavigation() {
 }
 
 function navigateTo(pageId) {
-  // Proteksi halaman yang butuh login
   if ((pageId === "scanner" || pageId === "opname" || pageId === "master") && !AuthState.isLoggedIn) {
     openLoginModal(pageId === "master" ? "admin" : "operator");
     return;
@@ -178,7 +177,6 @@ function navigateTo(pageId) {
     return;
   }
 
-  // Matikan kamera jika meninggalkan halaman scanner/opname
   stopCameraStream();
   currentPage = pageId;
 
@@ -242,7 +240,6 @@ function renderMonitorPage() {
   const allPack = cachedDb.packaging || [];
   let countP1 = 0, countP2 = 0, countAbn = 0, countNg = 0;
 
-  // Hitung KPI Global
   allPack.forEach((p) => {
     if (p[3] === "Normal" && p[2] === "Plant-1") countP1++;
     else if (p[3] === "Normal" && p[2] === "Plant-2") countP2++;
@@ -256,7 +253,6 @@ function renderMonitorPage() {
   document.getElementById("kpiRusakHilang").innerText = countNg;
   document.getElementById("kpiTotalUnit").innerText = `${allPack.length} Unit`;
 
-  // Breakdown Station Hasil Opname Terakhir (Plant-1 vs Plant-2)
   const stationNames = ["Empty Area", "Blowmolding", "Storage", "Finishing"];
   const buildStationBreakdown = (plantName, containerId) => {
     const el = document.getElementById(containerId);
@@ -275,7 +271,6 @@ function renderMonitorPage() {
   buildStationBreakdown("Plant-1", "breakdownPlant1");
   buildStationBreakdown("Plant-2", "breakdownPlant2");
 
-  // Daftar Abnormality di Customer (SLA Warning)
   const abnList = allPack
     .filter((p) => p[3] === "Abnormality")
     .sort((a, b) => (a[6] || 0) - (b[6] || 0));
@@ -303,7 +298,6 @@ function renderMonitorPage() {
           </div>`;
       }).join("");
 
-  // Filter Tabel Monitoring
   const q = (document.getElementById("monitorSearchInput")?.value || "").toLowerCase();
   const statusFilter = document.getElementById("monitorStatusFilter")?.value || "";
 
@@ -337,10 +331,28 @@ function renderMonitorPage() {
 function selectTransactionAction(txType) {
   selectedTxType = txType;
   document.querySelectorAll(".tx-action-btn").forEach((btn) => {
-    const isSel = btn.getAttribute("data-tx") === txType;
-    btn.className = isSel
-      ? "tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-900 bg-slate-900 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1.5 shadow-lg transition scale-[1.01]"
-      : "tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition";
+    const btnTx = btn.getAttribute("data-tx");
+    const isSel = btnTx === txType;
+    const isP1ToP2 = btn.classList.contains("transfer-p1-to-p2");
+    const isP2ToP1 = btn.classList.contains("transfer-p2-to-p1");
+
+    let cls = "tx-action-btn rounded-2xl border-2 font-bold text-xs flex flex-col items-center justify-center transition ";
+    if (isP1ToP2) {
+      cls += "transfer-p1-to-p2 h-22 p-3 gap-1 ";
+    } else if (isP2ToP1) {
+      cls += "transfer-p2-to-p1 h-22 p-3 gap-1 ";
+    } else {
+      cls += "h-20 p-3 gap-1.5 bg-white text-slate-700 hover:bg-slate-50 border-slate-200 ";
+    }
+
+    if (isSel) {
+      cls += "ring-4 ring-slate-900/20 scale-[1.02] shadow-md ";
+      if (!isP1ToP2 && !isP2ToP1) {
+        cls = "tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-900 bg-slate-900 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1.5 shadow-lg transition scale-[1.01] ";
+      }
+    }
+
+    btn.className = cls.trim();
   });
 
   const custWrap = document.getElementById("txCustomerWrapper");
@@ -353,6 +365,8 @@ function selectTransactionAction(txType) {
   } else if (txType === "Kembali ke Plant") {
     returnWrap.classList.remove("hidden");
   }
+
+  if (window.lucide) window.lucide.createIcons();
 }
 
 function setTxScanBehavior(mode) {
@@ -449,7 +463,6 @@ async function handleTxQrDetected(rawCode) {
       return;
     }
 
-    // Validasi logika transfer antar-plant
     if (selectedTxType === "Transfer ke Plant-2" && val.plantAktif === "Plant-2" && val.statusKondisi === "Normal") {
       triggerFeedback("error", "Rak sudah di Plant 2");
       showToast(`${code} saat ini sudah berada di KBI Plant-2!`, "error");
