@@ -492,15 +492,19 @@ function selectTransactionAction(txType) {
 
   const custWrap = document.getElementById("txCustomerWrapper");
   const returnWrap = document.getElementById("txReturnPlantWrapper");
+  const repairWrap = document.getElementById("txRepairWrapper");
   custWrap.classList.add("hidden");
   returnWrap.classList.add("hidden");
+  repairWrap?.classList.add("hidden");
 
   if (txType === "Abnormality Customer") {
     custWrap.classList.remove("hidden");
   } else if (txType === "Kembali ke Plant") {
     returnWrap.classList.remove("hidden");
   }
-
+  } else if (txType === "Selesai Repair") {
+    repairWrap?.classList.remove("hidden");
+  }
   if (window.lucide) window.lucide.createIcons();
 }
 
@@ -530,6 +534,10 @@ function startTransactionScan() {
   } else if (selectedTxType === "Kembali ke Plant") {
     const pl = document.getElementById("txReturnPlantSelect").value;
     targetLabel = `Kembali ➔ KBI ${pl}`;
+  } else if (selectedTxType === "Selesai Repair") {
+    const pl = document.getElementById("txRepairPlantSelect").value;
+    const stn = document.getElementById("txRepairStationSelect").value;
+    targetLabel = `Selesai Repair ➔ KBI ${pl} (${stn})`;
   }
 
   document.getElementById("txActiveBannerTitle").innerText = targetLabel;
@@ -612,20 +620,44 @@ async function handleTxQrDetected(rawCode) {
     }
 
     let targetTujuan = "";
+    let repairStation = "";
     if (selectedTxType === "Abnormality Customer") {
       targetTujuan = document.getElementById("txCustomerInput").value.trim();
     } else if (selectedTxType === "Kembali ke Plant") {
       targetTujuan = document.getElementById("txReturnPlantSelect").value;
+    } else if (selectedTxType === "Selesai Repair") {
+      if (!["Rusak", "Repair"].includes(String(val.statusKondisi || ""))) {
+        triggerFeedback("error", "Status rak bukan rusak");
+        showToast(`${code} berstatus '${val.statusKondisi}', hanya unit Rusak/Repair yang bisa Selesai Repair.`, "warning");
+        setTimeout(() => { isProcessingTx = false; setScannerPaused(false); }, 1600);
+        return;
+      }
+      targetTujuan = document.getElementById("txRepairPlantSelect").value;
+      repairStation = document.getElementById("txRepairStationSelect").value;
     }
-    const notes = document.getElementById("txNotesInput").value.trim();
+
+    const baseNotes = document.getElementById("txNotesInput").value.trim();
+    const notes = selectedTxType === "Selesai Repair"
+      ? [baseNotes, `Station: ${repairStation}`].filter(Boolean).join(" • ")
+      : baseNotes;
 
     const saveRes = await Api.saveDailyTransaction(code, selectedTxType, targetTujuan, AuthState.username, notes);
     if (saveRes.success) {
-      triggerFeedback("success", `Oke, ${code} tersimpan`);
-      showToast(saveRes.message, "success");
+      if (selectedTxType === "Selesai Repair") {
+        const row = (cachedDb.packaging || []).find((p) => String(p[0]).toUpperCase() === code);
+        if (row) {
+          row[2] = targetTujuan;
+          row[3] = "Normal";
+          row[4] = `KBI ${targetTujuan}`;
+          row[5] = `${targetTujuan} | ${repairStation}`;
+          row[6] = "";
+        }
+      }
+      triggerFeedback("success", `Oke, ${code} kembali normal`);
+      showToast(saveRes.message || `${code} selesai repair dan kembali Normal!`, "success");
       txSessionHistory.unshift({
         id: code,
-        tx: selectedTxType,
+        tx: selectedTxType === "Selesai Repair" ? `Selesai Repair ➔ ${targetTujuan} (${repairStation})` : selectedTxType,
         time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
       });
       renderTxSessionHistory();
