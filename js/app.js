@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   if (APP_CONFIG.APP_MODE === "preview") {
-    document.getElementById("previewModeBanner").classList.remove("hidden");
+    document.getElementById("previewModeBanner")?.classList.remove("hidden");
   }
 
   renderNavigation();
@@ -91,6 +91,7 @@ async function syncAllData(silent = false) {
 function renderNavigation() {
   const deskNav = document.getElementById("desktopNavList");
   const mobNav = document.getElementById("mobileBottomNav");
+  if (!deskNav || !mobNav) return;
 
   const items = [
     { id: "monitor", label: "Live Monitor", icon: "home", public: true },
@@ -129,27 +130,33 @@ function renderNavigation() {
   const authBtnMob = document.getElementById("mobileAuthBtn");
 
   if (AuthState.isLoggedIn) {
-    authBoxDesk.innerHTML = `
-      <button onclick="App.handleLogout()" title="Logout (${AuthState.username} • ${AuthState.role})"
-        class="w-10 h-10 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 flex items-center justify-center transition">
-        <i data-lucide="log-out" class="w-4 h-4"></i>
-      </button>`;
-
-    authBtnMob.innerHTML = `
-      <button onclick="App.handleLogout()" class="h-9 px-3 bg-rose-500/15 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> ${AuthState.username}
-      </button>`;
+    if (authBoxDesk) {
+      authBoxDesk.innerHTML = `
+        <button onclick="App.handleLogout()" title="Logout (${AuthState.username} • ${AuthState.role})"
+          class="w-10 h-10 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 flex items-center justify-center transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>`;
+    }
+    if (authBtnMob) {
+      authBtnMob.innerHTML = `
+        <button onclick="App.handleLogout()" class="h-9 px-3 bg-rose-500/15 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> ${AuthState.username}
+        </button>`;
+    }
   } else {
-    authBoxDesk.innerHTML = `
-      <button onclick="App.openLogin('operator')" title="Login Operator / Admin"
-        class="w-10 h-10 rounded-xl bg-[#F22B00] hover:bg-[#d92600] text-white flex items-center justify-center shadow-md transition">
-        <i data-lucide="log-in" class="w-4 h-4"></i>
-      </button>`;
-
-    authBtnMob.innerHTML = `
-      <button onclick="App.openLogin('operator')" class="h-9 px-3 bg-[#F22B00] text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-        <i data-lucide="log-in" class="w-3.5 h-3.5"></i> Login
-      </button>`;
+    if (authBoxDesk) {
+      authBoxDesk.innerHTML = `
+        <button onclick="App.openLogin('operator')" title="Login Operator / Admin"
+          class="w-10 h-10 rounded-xl bg-[#F22B00] hover:bg-[#d92600] text-white flex items-center justify-center shadow-md transition">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+        </button>`;
+    }
+    if (authBtnMob) {
+      authBtnMob.innerHTML = `
+        <button onclick="App.openLogin('operator')" class="h-9 px-3 bg-[#F22B00] text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i> Login
+        </button>`;
+    }
   }
 
   if (window.lucide) window.lucide.createIcons();
@@ -189,15 +196,17 @@ function navigateTo(pageId) {
   }
 
   const pageMeta = {
-    monitor: ["Live Monitor Packaging", "Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer"],
-    scanner: ["Scan Packaging", "Transfer antar-plant (Plant-1 ⇄ Plant-2) & Abnormality ke Customer"],
+    monitor: ["KPI • Live Monitor", "Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer"],
+    scanner: ["Scan Packaging", "Transfer antar-plant (Plant-1 ⇄ Plant-2), Abnormality Customer & Selesai Repair"],
     opname: ["Stock Opname", "Verifikasi fisik detail per station (Empty Area, Storage WIP, Storage FG, Part NG)"],
     master: ["Master Data & QR", "Kelola database packaging, station opname, pengguna & cetak label QR"],
-    logs: ["Audit Log", "Riwayat kronologis transfer antar-plant, abnormality & hasil Stock Opname"]
+    logs: ["Audit Log", "Riwayat kronologis transfer antar-plant, abnormality, repair & hasil Stock Opname"]
   };
   if (pageMeta[pageId]) {
-    document.getElementById("headerPageTitle").innerText = pageMeta[pageId][0];
-    document.getElementById("headerPageSubtitle").innerText = pageMeta[pageId][1];
+    const titleEl = document.getElementById("headerPageTitle");
+    const subEl = document.getElementById("headerPageSubtitle");
+    if (titleEl) titleEl.innerText = pageMeta[pageId][0];
+    if (subEl) subEl.innerText = pageMeta[pageId][1];
   }
 
   if (pageId === "opname") {
@@ -319,7 +328,7 @@ function renderMonitorPage() {
   document.getElementById("kpiRusakHilang").innerText = countNg;
   document.getElementById("kpiTotalUnit").innerText = `${allPack.length} Unit`;
 
-  // Update indikator SLA pada Card 3 (Abnormality Cust)
+  // Update indikator SLA pada Card 3 (Abnormality)
   const abnItems = allPack.filter((p) => p[3] === "Abnormality");
   const abnTopLoc = document.getElementById("kpiAbnTopLoc");
   const abnSlaLabel = document.getElementById("kpiAbnSlaLabel");
@@ -352,32 +361,17 @@ function renderMonitorPage() {
     if (abnSlaBadge) abnSlaBadge.classList.remove("hidden");
   }
 
-  // Bangun Kartu Posisi Opname Split (Segmented Bar + Legenda 4 Station)
-  const buildStationBreakdown = (plantName, containerId, primaryBarClass) => {
+  // Kartu Posisi Opname Split:
+  // Empty Area = Hijau | Storage WIP = Kuning | Storage FG = Biru | Part NG = Merah
+  const buildStationBreakdown = (plantName, containerId) => {
     const el = document.getElementById(containerId);
     if (!el) return;
 
     const stationMeta = [
-      {
-        name: "Empty Area",
-        dot: "bg-emerald-400",
-        bar: "bg-emerald-500 text-slate-950"
-      },
-      {
-        name: "Storage WIP",
-        dot: "bg-amber-400",
-        bar: "bg-amber-400 text-slate-950"
-      },
-      {
-        name: "Storage FG",
-        dot: "bg-blue-400",
-        bar: "bg-blue-500 text-white"
-      },
-      {
-        name: "Part NG",
-        dot: "bg-rose-500",
-        bar: "bg-rose-500 text-white"
-      }
+      { name: "Empty Area", dot: "bg-emerald-400", bar: "bg-emerald-500 text-slate-950" },
+      { name: "Storage WIP", dot: "bg-amber-400", bar: "bg-amber-400 text-slate-950" },
+      { name: "Storage FG", dot: "bg-blue-400", bar: "bg-blue-500 text-white" },
+      { name: "Part NG", dot: "bg-rose-500", bar: "bg-rose-500 text-white" }
     ];
 
     const counts = stationMeta.map((m) => {
@@ -444,6 +438,7 @@ function renderMonitorPage() {
   });
 
   const tbody = document.getElementById("monitorTableBody");
+  if (!tbody) return;
   if (filtered.length === 0) {
     tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-slate-500 italic">Belum ada data packaging yang sesuai filter.</td></tr>';
   } else {
@@ -461,7 +456,7 @@ function renderMonitorPage() {
 }
 
 // =========================================================================
-// MENU 2: SCAN PACKAGING (TRANSFER PLANT & ABNORMALITY CUSTOMER)
+// MENU 2: SCAN PACKAGING (TRANSFER PLANT, ABNORMALITY & SELESAI REPAIR)
 // =========================================================================
 function selectTransactionAction(txType) {
   selectedTxType = txType;
@@ -470,41 +465,38 @@ function selectTransactionAction(txType) {
     const isSel = btnTx === txType;
     const isP1ToP2 = btn.classList.contains("transfer-p1-to-p2");
     const isP2ToP1 = btn.classList.contains("transfer-p2-to-p1");
+    const isFullSpan = btn.classList.contains("col-span-2");
 
-    let cls = "tx-action-btn rounded-xl border font-bold text-xs flex flex-col items-center justify-center transition ";
     if (isP1ToP2) {
-      cls += "transfer-p1-to-p2 h-22 p-3 gap-1 border-blue-500/40 bg-blue-500/10 text-blue-200 ";
+      btn.className = `tx-action-btn transfer-p1-to-p2 h-22 p-3 rounded-xl border border-blue-500/40 bg-blue-500/10 text-blue-200 font-extrabold text-xs flex flex-col items-center justify-center gap-1 transition ${isSel ? "ring-2 ring-[#F22B00] border-[#F22B00] scale-[1.02] shadow-lg" : ""}`;
     } else if (isP2ToP1) {
-      cls += "transfer-p2-to-p1 h-22 p-3 gap-1 border-emerald-500/40 bg-emerald-500/10 text-emerald-200 ";
+      btn.className = `tx-action-btn transfer-p2-to-p1 h-22 p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-200 font-extrabold text-xs flex flex-col items-center justify-center gap-1 transition ${isSel ? "ring-2 ring-[#F22B00] border-[#F22B00] scale-[1.02] shadow-lg" : ""}`;
+    } else if (isFullSpan) {
+      btn.className = isSel
+        ? "tx-action-btn col-span-2 h-14 p-3 rounded-xl border-2 border-[#F22B00] bg-[#F22B00]/15 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition scale-[1.01]"
+        : "tx-action-btn col-span-2 h-14 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-rose-500/60 font-bold text-xs flex items-center justify-center gap-2 transition";
     } else {
-      cls += "h-20 p-3 gap-1.5 bg-[#161B22] text-slate-200 hover:border-slate-500 border-slate-700 ";
+      btn.className = isSel
+        ? "tx-action-btn h-20 p-3 rounded-xl border-2 border-[#F22B00] bg-[#F22B00]/15 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1.5 shadow-lg transition scale-[1.01]"
+        : "tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition";
     }
-
-    if (isSel) {
-      cls += "ring-2 ring-[#F22B00] border-[#F22B00] scale-[1.02] shadow-lg ";
-      if (!isP1ToP2 && !isP2ToP1) {
-        cls = "tx-action-btn h-20 p-3 rounded-xl border-2 border-[#F22B00] bg-[#F22B00]/15 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1.5 shadow-lg transition scale-[1.01] ";
-      }
-    }
-
-    btn.className = cls.trim();
   });
 
   const custWrap = document.getElementById("txCustomerWrapper");
   const returnWrap = document.getElementById("txReturnPlantWrapper");
   const repairWrap = document.getElementById("txRepairWrapper");
-  custWrap.classList.add("hidden");
-  returnWrap.classList.add("hidden");
+  custWrap?.classList.add("hidden");
+  returnWrap?.classList.add("hidden");
   repairWrap?.classList.add("hidden");
 
   if (txType === "Abnormality Customer") {
-    custWrap.classList.remove("hidden");
+    custWrap?.classList.remove("hidden");
   } else if (txType === "Kembali ke Plant") {
-    returnWrap.classList.remove("hidden");
-  }
+    returnWrap?.classList.remove("hidden");
   } else if (txType === "Selesai Repair") {
     repairWrap?.classList.remove("hidden");
   }
+
   if (window.lucide) window.lucide.createIcons();
 }
 
@@ -578,7 +570,7 @@ function switchTxInputMode(mode) {
     });
   } else {
     stopCameraStream();
-    setTimeout(() => document.getElementById("txManualInput").focus(), 100);
+    setTimeout(() => document.getElementById("txManualInput")?.focus(), 100);
   }
 }
 
@@ -653,8 +645,8 @@ async function handleTxQrDetected(rawCode) {
           row[6] = "";
         }
       }
-      triggerFeedback("success", `Oke, ${code} kembali normal`);
-      showToast(saveRes.message || `${code} selesai repair dan kembali Normal!`, "success");
+      triggerFeedback("success", `Oke, ${code} tersimpan`);
+      showToast(saveRes.message || `${code} berhasil disimpan!`, "success");
       txSessionHistory.unshift({
         id: code,
         tx: selectedTxType === "Selesai Repair" ? `Selesai Repair ➔ ${targetTujuan} (${repairStation})` : selectedTxType,
@@ -685,6 +677,7 @@ async function handleTxQrDetected(rawCode) {
 function renderTxSessionHistory() {
   const box = document.getElementById("txHistoryList");
   document.getElementById("txSessionCount").innerText = `${txSessionHistory.length} Unit`;
+  if (!box) return;
   if (txSessionHistory.length === 0) {
     box.innerHTML = '<p class="text-xs text-slate-500 italic text-center py-4">Arahkan kamera ke QR Packaging — otomatis tersimpan.</p>';
     return;
@@ -766,7 +759,7 @@ function switchOpnameInputMode(mode) {
     });
   } else {
     stopCameraStream();
-    setTimeout(() => document.getElementById("opManualInput").focus(), 100);
+    setTimeout(() => document.getElementById("opManualInput")?.focus(), 100);
   }
 }
 
@@ -859,7 +852,7 @@ function renderOpnameReconciliation() {
           <span class="text-[10px] text-slate-400 ml-1">(${x.tipe})</span>
           ${x.synced ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">Disinkronkan</span>' : ""}
         </div>
-        <span class="text-[10px] font-bold text-emerald-400 tabular-nums">✓ ${x.time}</span>
+        <span class="text-[10px] font-bold text-emerald-400 tabular-nums">&check; ${x.time}</span>
       </div>
     `).join("");
 
@@ -1051,7 +1044,7 @@ function printQrLabels(items) {
     <div class="qr-label size-a6">
       <div class="label-header">
         <span class="header-main">PT. KYORAKU BLOWMOLDING INDONESIA</span>
-        <span class="header-sub">WIP PACKAGING CONTROL • ${it.plant.toUpperCase()}</span>
+        <span class="header-sub">WIP PACKAGING CONTROL &bull; ${it.plant.toUpperCase()}</span>
       </div>
       <div id="qr-${idx}"></div>
       <div class="label-footer">
@@ -1167,7 +1160,7 @@ async function promptInstallPwa() {
     deferredPrompt = null;
     return;
   }
-  document.getElementById("installGuideModal").classList.remove("hidden");
+  document.getElementById("installGuideModal")?.classList.remove("hidden");
 }
 
 window.App = {
