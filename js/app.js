@@ -1,5 +1,5 @@
 // =========================================================================
-// MAIN CONTROLLER - WIP PACKAGING CONTROL (PT. KBI)
+// MAIN CONTROLLER - WIP PACKAGING CONTROL (PT. KBI - DARK TELEMETRY UI)
 // =========================================================================
 import { APP_CONFIG } from "./config.js";
 import { Api } from "./api.js";
@@ -17,7 +17,7 @@ let deferredPrompt = null;
 
 // State Transaksi Harian (Scan Packaging)
 let selectedTxType = "";
-let scanBehaviorMode = "single"; // "single" | "batch"
+let scanBehaviorMode = "single";
 let isProcessingTx = false;
 let txSessionHistory = [];
 
@@ -44,7 +44,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   }
 
-  // Banner Mode Preview
   if (APP_CONFIG.APP_MODE === "preview") {
     document.getElementById("previewModeBanner").classList.remove("hidden");
   }
@@ -62,7 +61,7 @@ function startAutoRefreshLoop() {
     if (currentPage !== "monitor") return;
     sec--;
     const el = document.getElementById("autoSyncCountdown");
-    if (el) el.innerText = `${sec}d`;
+    if (el) el.innerText = `${sec}s`;
     if (sec <= 0) {
       sec = APP_CONFIG.AUTO_REFRESH_SECONDS;
       await syncAllData(true);
@@ -87,17 +86,17 @@ async function syncAllData(silent = false) {
 }
 
 // =========================================================================
-// NAVIGASI RESPONSIF (DESKTOP SIDEBAR & MOBILE FLOATING BOTTOM NAV)
+// NAVIGASI RESPONSIF (SLIM ICON SIDEBAR DESKTOP & FLOATING BOTTOM NAV)
 // =========================================================================
 function renderNavigation() {
   const deskNav = document.getElementById("desktopNavList");
   const mobNav = document.getElementById("mobileBottomNav");
 
   const items = [
-    { id: "monitor", label: "Live Monitor", icon: "activity", public: true },
-    { id: "scanner", label: "Scan Packaging", icon: "qr-code", public: false },
-    { id: "opname", label: "Stock Opname", icon: "clipboard-check", public: false },
-    { id: "master", label: "Master & QR", icon: "database", adminOnly: true },
+    { id: "monitor", label: "Live Monitor", icon: "home", public: true },
+    { id: "scanner", label: "Scan", icon: "qr-code", public: false },
+    { id: "opname", label: "Opname", icon: "clipboard-check", public: false },
+    { id: "master", label: "Master", icon: "database", adminOnly: true },
     { id: "logs", label: "Audit Log", icon: "history", public: true }
   ];
 
@@ -107,61 +106,49 @@ function renderNavigation() {
   items.forEach((item) => {
     if (item.adminOnly && (!AuthState.isLoggedIn || AuthState.role.toLowerCase() !== "admin")) return;
 
-    const lockBadge = !item.public && !AuthState.isLoggedIn
-      ? '<i data-lucide="lock" class="w-3 h-3 text-slate-400 ml-auto"></i>'
+    const lockDot = !item.public && !AuthState.isLoggedIn
+      ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 absolute top-2 right-2"></span>'
       : "";
 
     deskNav.innerHTML += `
-      <button onclick="App.navigateTo('${item.id}')" id="desk-nav-${item.id}"
-        class="desk-nav-item w-full h-11 px-3.5 rounded-xl font-bold text-xs text-slate-600 hover:bg-slate-100 flex items-center gap-3 transition">
-        <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
-        <span class="sidebar-text truncate">${item.label}</span>
-        ${lockBadge}
+      <button onclick="App.navigateTo('${item.id}')" id="desk-nav-${item.id}" title="${item.label}"
+        class="desk-nav-item relative w-11 h-11 rounded-xl text-slate-400 hover:text-white hover:bg-[#1E2530] flex items-center justify-center transition">
+        <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+        ${lockDot}
       </button>`;
 
     mobNav.innerHTML += `
       <button onclick="App.navigateTo('${item.id}')" id="mob-nav-${item.id}"
-        class="mob-nav-item flex-1 min-h-[44px] py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+        class="mob-nav-item flex-1 min-h-[44px] py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-400 transition">
         <i data-lucide="${item.icon}" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold leading-none">${item.label}</span>
       </button>`;
   });
 
-  // Update Status Akun di Header/Sidebar
   const authBoxDesk = document.getElementById("sidebarAuthBox");
   const authBtnMob = document.getElementById("mobileAuthBtn");
 
   if (AuthState.isLoggedIn) {
     authBoxDesk.innerHTML = `
-      <div class="flex items-center justify-between bg-slate-900 text-white p-2.5 rounded-xl">
-        <div class="flex items-center gap-2 overflow-hidden">
-          <div class="w-8 h-8 rounded-lg bg-[#F22B00] text-white flex items-center justify-center font-black text-xs shrink-0">
-            ${AuthState.username.charAt(0).toUpperCase()}
-          </div>
-          <div class="sidebar-text truncate">
-            <p class="text-xs font-extrabold truncate">${AuthState.username}</p>
-            <p class="text-[10px] text-emerald-400 font-bold uppercase">${AuthState.role}</p>
-          </div>
-        </div>
-        <button onclick="App.handleLogout()" class="p-2 text-rose-400 hover:bg-white/10 rounded-lg transition shrink-0" title="Logout">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-        </button>
-      </div>`;
+      <button onclick="App.handleLogout()" title="Logout (${AuthState.username} • ${AuthState.role})"
+        class="w-10 h-10 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 flex items-center justify-center transition">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+      </button>`;
 
     authBtnMob.innerHTML = `
-      <button onclick="App.handleLogout()" class="h-9 px-3 bg-rose-50 text-rose-600 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+      <button onclick="App.handleLogout()" class="h-9 px-3 bg-rose-500/15 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
         <i data-lucide="log-out" class="w-3.5 h-3.5"></i> ${AuthState.username}
       </button>`;
   } else {
     authBoxDesk.innerHTML = `
-      <button onclick="App.openLogin('operator')" class="w-full h-11 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition">
-        <i data-lucide="log-in" class="w-4 h-4 text-[#F22B00]"></i>
-        <span class="sidebar-text">Login Update</span>
+      <button onclick="App.openLogin('operator')" title="Login Operator / Admin"
+        class="w-10 h-10 rounded-xl bg-[#F22B00] hover:bg-[#d92600] text-white flex items-center justify-center shadow-md transition">
+        <i data-lucide="log-in" class="w-4 h-4"></i>
       </button>`;
 
     authBtnMob.innerHTML = `
-      <button onclick="App.openLogin('operator')" class="h-9 px-3 bg-slate-900 text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-        <i data-lucide="log-in" class="w-3.5 h-3.5 text-[#F22B00]"></i> Login
+      <button onclick="App.openLogin('operator')" class="h-9 px-3 bg-[#F22B00] text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+        <i data-lucide="log-in" class="w-3.5 h-3.5"></i> Login
       </button>`;
   }
 
@@ -186,27 +173,27 @@ function navigateTo(pageId) {
   if (target) target.classList.remove("hidden");
 
   document.querySelectorAll(".desk-nav-item").forEach((el) => {
-    el.className = "desk-nav-item w-full h-11 px-3.5 rounded-xl font-bold text-xs text-slate-600 hover:bg-slate-100 flex items-center gap-3 transition";
+    el.className = "desk-nav-item relative w-11 h-11 rounded-xl text-slate-400 hover:text-white hover:bg-[#1E2530] flex items-center justify-center transition";
   });
   const activeDesk = document.getElementById(`desk-nav-${pageId}`);
   if (activeDesk) {
-    activeDesk.className = "desk-nav-item w-full h-11 px-3.5 rounded-xl font-extrabold text-xs bg-slate-900 text-white shadow-md flex items-center gap-3 transition";
+    activeDesk.className = "desk-nav-item relative w-11 h-11 rounded-xl bg-[#F22B00]/15 text-[#F22B00] border border-[#F22B00]/40 flex items-center justify-center shadow-xs transition";
   }
 
   document.querySelectorAll(".mob-nav-item").forEach((el) => {
-    el.className = "mob-nav-item flex-1 min-h-[44px] py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 transition";
+    el.className = "mob-nav-item flex-1 min-h-[44px] py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-400 transition";
   });
   const activeMob = document.getElementById(`mob-nav-${pageId}`);
   if (activeMob) {
-    activeMob.className = "mob-nav-item flex-1 min-h-[44px] py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[#F22B00] bg-orange-50/80 transition";
+    activeMob.className = "mob-nav-item flex-1 min-h-[44px] py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[#F22B00] bg-[#F22B00]/10 transition";
   }
 
   const pageMeta = {
-    monitor: ["Live Monitor Packaging", "Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer"],
-    scanner: ["Scan Packaging (Transaksi Harian)", "Transfer antar-plant (Plant-1 ⇄ Plant-2) & Abnormality ke Customer"],
-    opname: ["Stock Opname Packaging", "Verifikasi fisik detail per station (Empty Area, Storage WIP, Storage FG, Part NG)"],
-    master: ["Master Data & Label QR", "Kelola database packaging, station opname, pengguna & cetak label QR"],
-    logs: ["Audit Log Packaging", "Riwayat kronologis transfer antar-plant, abnormality & hasil Stock Opname"]
+    monitor: ["KPI • Live Monitor", "Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer"],
+    scanner: ["Scan Packaging", "Transfer antar-plant (Plant-1 ⇄ Plant-2) & Abnormality ke Customer"],
+    opname: ["Stock Opname", "Verifikasi fisik detail per station (Empty Area, Storage WIP, Storage FG, Part NG)"],
+    master: ["Master Data & QR", "Kelola database packaging, station opname, pengguna & cetak label QR"],
+    logs: ["Audit Log", "Riwayat kronologis transfer antar-plant, abnormality & hasil Stock Opname"]
   };
   if (pageMeta[pageId]) {
     document.getElementById("headerPageTitle").innerText = pageMeta[pageId][0];
@@ -231,8 +218,8 @@ function setMonitorPlantFilter(plant) {
     const btn = document.getElementById(`filterPlant-${p}`);
     if (!btn) return;
     btn.className = p === plant
-      ? "h-9 px-3.5 rounded-xl font-extrabold text-xs bg-slate-900 text-white shadow-xs transition"
-      : "h-9 px-3.5 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition";
+      ? "h-8 px-3.5 rounded-lg font-bold text-xs bg-[#F22B00] text-white shadow-xs transition"
+      : "h-8 px-3.5 rounded-lg font-semibold text-xs bg-[#161B22] text-slate-300 border border-slate-700 hover:border-slate-500 transition";
   });
   renderMonitorPage();
 }
@@ -249,18 +236,18 @@ function groupPackagingByKey(items, keyFn) {
     .sort((a, b) => b.count - a.count || a.groupName.localeCompare(b.groupName));
 }
 
-function renderGroupedDetailHtml(groups, badgeColorClass = "bg-slate-900 text-white") {
+function renderGroupedDetailHtml(groups, badgeColorClass = "bg-[#F22B00] text-white") {
   if (!groups.length) {
     return '<p class="text-xs text-slate-400 italic text-center py-6">Tidak ada data unit pada kategori ini.</p>';
   }
   return groups.map((g) => `
-    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+    <div class="p-3.5 rounded-xl bg-[#161B22] border border-slate-700/80 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
-        <span class="font-extrabold text-slate-900 text-xs">${g.groupName}</span>
-        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${badgeColorClass}">${g.count} Unit</span>
+        <span class="font-bold text-white text-xs">${g.groupName}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums ${badgeColorClass}">${g.count} Unit</span>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        ${g.ids.map((id) => `<span class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-[11px] text-slate-700">${id}</span>`).join("")}
+        ${g.ids.map((id) => `<span class="px-2 py-1 rounded-lg bg-[#1E2530] border border-slate-700 font-bold text-[11px] text-slate-200 tabular-nums">${id}</span>`).join("")}
       </div>
     </div>
   `).join("");
@@ -278,31 +265,31 @@ function openCardDetail(cardType) {
     const items = allPack.filter((p) => p[3] === "Normal" && p[2] === "Plant-1");
     titleEl.innerText = `Detail Plant-1 (KBI-1) — ${items.length} Unit`;
     subEl.innerText = "Rincian jumlah dan nomor rak normal per station di Plant-1";
-    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[5] || "Tanpa Station"), "bg-emerald-700 text-white");
+    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[5] || "Tanpa Station"), "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40");
   } else if (cardType === "plant2") {
     const items = allPack.filter((p) => p[3] === "Normal" && p[2] === "Plant-2");
     titleEl.innerText = `Detail Plant-2 (KBI-2) — ${items.length} Unit`;
     subEl.innerText = "Rincian jumlah dan nomor rak normal per station di Plant-2";
-    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[5] || "Tanpa Station"), "bg-sky-700 text-white");
+    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[5] || "Tanpa Station"), "bg-indigo-500/20 text-indigo-300 border border-indigo-400/40");
   } else if (cardType === "abnormality") {
     const items = allPack.filter((p) => p[3] === "Abnormality");
     titleEl.innerText = `Detail Abnormality — ${items.length} Unit`;
     subEl.innerText = "Rincian lokasi (Opuco / Customer / Supplier) dan nomor rak";
-    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[4] || "Lokasi Tidak Tercatat"), "bg-blue-700 text-white");
+    bodyEl.innerHTML = renderGroupedDetailHtml(groupPackagingByKey(items, (p) => p[4] || "Lokasi Tidak Tercatat"), "bg-amber-500/20 text-amber-300 border border-amber-500/40");
   } else if (cardType === "ng") {
-    const items = allPack.filter((p) => p[3] === "Rusak" || p[3] === "Hilang");
+    const items = allPack.filter((p) => p[3] === "Rusak" || p[3] === "Repair" || p[3] === "Hilang");
     titleEl.innerText = `Detail Rusak / Hilang — ${items.length} Unit`;
     subEl.innerText = "Rincian status, lokasi, dan nomor rak yang rusak atau hilang";
     bodyEl.innerHTML = renderGroupedDetailHtml(
       groupPackagingByKey(items, (p) => `${p[3]} • ${p[4] || "-"}`),
-      "bg-rose-700 text-white"
+      "bg-rose-500/20 text-rose-300 border border-rose-500/40"
     );
   } else {
     titleEl.innerText = `Detail Semua Packaging — ${allPack.length} Unit`;
     subEl.innerText = "Rincian jumlah dan nomor unit berdasarkan status & lokasi";
     bodyEl.innerHTML = renderGroupedDetailHtml(
       groupPackagingByKey(allPack, (p) => `${p[3]} • ${p[4] || p[2] || "-"}`),
-      "bg-slate-900 text-white"
+      "bg-[#F22B00] text-white"
     );
   }
 
@@ -323,7 +310,7 @@ function renderMonitorPage() {
     if (p[3] === "Normal" && p[2] === "Plant-1") countP1++;
     else if (p[3] === "Normal" && p[2] === "Plant-2") countP2++;
     else if (p[3] === "Abnormality") countAbn++;
-    else if (p[3] === "Rusak" || p[3] === "Hilang") countNg++;
+    else if (p[3] === "Rusak" || p[3] === "Repair" || p[3] === "Hilang") countNg++;
   });
 
   document.getElementById("kpiPlant1").innerText = countP1;
@@ -332,50 +319,104 @@ function renderMonitorPage() {
   document.getElementById("kpiRusakHilang").innerText = countNg;
   document.getElementById("kpiTotalUnit").innerText = `${allPack.length} Unit`;
 
-  const buildStationBreakdown = (plantName, containerId) => {
+  // Update indikator SLA pada Card 3 (Abnormality Cust)
+  const abnItems = allPack.filter((p) => p[3] === "Abnormality");
+  const abnTopLoc = document.getElementById("kpiAbnTopLoc");
+  const abnSlaLabel = document.getElementById("kpiAbnSlaLabel");
+  const abnSlaBar = document.getElementById("kpiAbnSlaBar");
+  const abnSlaBadge = document.getElementById("kpiAbnSlaBadge");
+
+  if (abnItems.length === 0) {
+    if (abnTopLoc) abnTopLoc.innerText = "Tidak ada abnormality aktif";
+    if (abnSlaLabel) abnSlaLabel.innerText = "0%";
+    if (abnSlaBar) {
+      abnSlaBar.style.width = "0%";
+      abnSlaBar.className = "h-full bg-emerald-400 rounded-full transition-all duration-500";
+    }
+    if (abnSlaBadge) abnSlaBadge.classList.add("hidden");
+  } else {
+    const groupedAbn = groupPackagingByKey(abnItems, (p) => p[4] || "Customer");
+    const summaryText = groupedAbn.slice(0, 2).map((g) => `${g.groupName}: ${g.count}`).join(" • ");
+    const maxDays = abnItems.reduce((mx, item) => {
+      const ts = Number(item[6]) || Date.parse(String(item[6] || "")) || Date.now();
+      const d = Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+      return Math.max(mx, d);
+    }, 0);
+    const pct = Math.min(100, Math.max(20, Math.round((maxDays / APP_CONFIG.SLA_CUSTOMER_DAYS) * 100)));
+    if (abnTopLoc) abnTopLoc.innerText = summaryText;
+    if (abnSlaLabel) abnSlaLabel.innerText = `Max ${maxDays}d / ${APP_CONFIG.SLA_CUSTOMER_DAYS}d`;
+    if (abnSlaBar) {
+      abnSlaBar.style.width = `${pct}%`;
+      abnSlaBar.className = `h-full rounded-full transition-all duration-500 ${maxDays >= 7 ? "bg-rose-500" : maxDays >= 3 ? "bg-amber-400" : "bg-emerald-400"}`;
+    }
+    if (abnSlaBadge) abnSlaBadge.classList.remove("hidden");
+  }
+
+  // Bangun Kartu Posisi Opname Split (Segmented Bar + Legenda 4 Station)
+  const buildStationBreakdown = (plantName, containerId, primaryBarClass) => {
     const el = document.getElementById(containerId);
     if (!el) return;
-    const rows = DEFAULT_STATIONS.map((st) => {
-      const tag = `${plantName} | ${st}`;
-      const cnt = allPack.filter((p) => p[3] === "Normal" && p[2] === plantName && (p[5] || "").toLowerCase() === tag.toLowerCase()).length;
-      return `
-        <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-200/70">
-          <span class="text-xs font-bold text-slate-700">${st}</span>
-          <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-extrabold text-[11px]">${cnt} Unit</span>
-        </div>`;
-    }).join("");
-    el.innerHTML = rows;
+
+    const stationMeta = [
+      { name: "Empty Area", dot: "bg-emerald-400", bar: primaryBarClass },
+      { name: "Storage WIP", dot: "bg-rose-500", bar: "bg-rose-500" },
+      { name: "Storage FG", dot: "bg-amber-400", bar: "bg-amber-400 text-slate-950" },
+      { name: "Part NG", dot: "bg-violet-500", bar: "bg-violet-500" }
+    ];
+
+    const counts = stationMeta.map((m) => {
+      const tag = `${plantName} | ${m.name}`;
+      const cnt = allPack.filter(
+        (p) => p[3] === "Normal" && p[2] === plantName && (p[5] || "").toLowerCase() === tag.toLowerCase()
+      ).length;
+      return { ...m, count: cnt };
+    });
+
+    const total = counts.reduce((acc, c) => acc + c.count, 0);
+    const activeTotal = counts.slice(0, 3).reduce((acc, c) => acc + c.count, 0);
+    const readyPct = total > 0 ? Math.round((activeTotal / total) * 100) : 0;
+
+    const barSegments = total === 0
+      ? '<div class="w-full h-full bg-slate-800 flex items-center justify-center text-[11px] font-bold text-slate-500">0 Unit</div>'
+      : counts.map((c) => {
+          if (c.count <= 0) return "";
+          const wPct = Math.max(8, (c.count / total) * 100);
+          return `<div style="width:${wPct}%" class="h-full ${c.bar} flex items-center justify-center text-[11px] font-extrabold text-white tabular-nums px-1 truncate" title="${c.name}: ${c.count} Unit">${c.count}</div>`;
+        }).join("");
+
+    const legendRows = counts.map((c) => `
+      <div class="flex items-center justify-between text-xs py-0.5">
+        <span class="flex items-center gap-2 text-slate-300 font-medium">
+          <span class="w-2.5 h-2.5 rounded-xs ${c.dot} shrink-0"></span>
+          <span>${c.name}</span>
+        </span>
+        <span class="font-bold text-white tabular-nums">${c.count}</span>
+      </div>
+    `).join("");
+
+    el.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-1">
+        <div class="sm:col-span-7 space-y-2.5">
+          <div class="w-full h-7 rounded-lg bg-[#161B22] border border-slate-700/80 overflow-hidden flex items-center">
+            ${barSegments}
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-medium">Total Teropname</span>
+            <span class="font-extrabold text-white tabular-nums">${total} Unit <span class="text-slate-400 font-semibold">(${readyPct}%)</span></span>
+          </div>
+        </div>
+        <div class="sm:col-span-5 sm:border-l sm:border-slate-700/70 sm:pl-4 space-y-1">
+          <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Station:</p>
+          ${legendRows}
+        </div>
+      </div>
+    `;
   };
-  buildStationBreakdown("Plant-1", "breakdownPlant1");
-  buildStationBreakdown("Plant-2", "breakdownPlant2");
 
-  const abnList = allPack
-    .filter((p) => p[3] === "Abnormality")
-    .sort((a, b) => (a[6] || 0) - (b[6] || 0));
+  buildStationBreakdown("Plant-1", "breakdownPlant1", "bg-emerald-500");
+  buildStationBreakdown("Plant-2", "breakdownPlant2", "bg-blue-500");
 
-  const abnContainer = document.getElementById("abnormalityWarningList");
-  abnContainer.innerHTML = abnList.length === 0
-    ? '<p class="text-xs text-slate-400 italic text-center py-4">Tidak ada packaging abnormality di customer.</p>'
-    : abnList.map((item) => {
-        const days = Math.floor((Date.now() - (item[6] || Date.now())) / 86400000);
-        const pct = Math.min(100, Math.round((days / APP_CONFIG.SLA_CUSTOMER_DAYS) * 100));
-        const barCol = days >= 7 ? "bg-rose-600" : days >= 3 ? "bg-amber-500" : "bg-blue-500";
-        return `
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1.5">
-            <div class="flex items-center justify-between font-extrabold text-xs">
-              <span class="text-slate-900">${item[0]}</span>
-              <span class="text-blue-700 truncate max-w-[140px]">${item[4]}</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full ${barCol}" style="width:${pct}%"></div>
-            </div>
-            <div class="flex justify-between text-[10px] text-slate-500 font-semibold">
-              <span>Durasi di Customer: ${days} Hari</span>
-              <span>SLA: ${APP_CONFIG.SLA_CUSTOMER_DAYS} Hari</span>
-            </div>
-          </div>`;
-      }).join("");
-
+  // Tabel Monitoring Real-Time
   const q = (document.getElementById("monitorSearchInput")?.value || "").toLowerCase();
   const statusFilter = document.getElementById("monitorStatusFilter")?.value || "";
 
@@ -388,15 +429,15 @@ function renderMonitorPage() {
 
   const tbody = document.getElementById("monitorTableBody");
   if (filtered.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-slate-400 italic">Belum ada data packaging yang sesuai filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-slate-500 italic">Belum ada data packaging yang sesuai filter.</td></tr>';
   } else {
     tbody.innerHTML = filtered.map((p) => `
-      <tr class="hover:bg-slate-50/90 transition">
-        <td class="py-3 px-3 font-extrabold text-slate-900">${p[0]}</td>
-        <td class="py-3 px-2 text-slate-600 font-semibold">${p[1]}</td>
+      <tr class="hover:bg-[#262F3D]/70 transition">
+        <td class="py-3 px-3 font-bold text-white tabular-nums">${p[0]}</td>
+        <td class="py-3 px-2 text-slate-300 font-medium">${p[1]}</td>
         <td class="py-3 px-2">${getStatusBadgeHTML(p[3])}</td>
-        <td class="py-3 px-2 font-bold text-slate-800">${p[4]}</td>
-        <td class="py-3 px-2 text-xs text-slate-600 font-semibold">${p[5] || "-"}</td>
+        <td class="py-3 px-2 font-semibold text-slate-200">${p[4]}</td>
+        <td class="py-3 px-2 text-xs text-slate-300 font-semibold">${p[5] || "-"}</td>
         <td class="py-3 px-3">${getAgingLabel(p[6], p[3], p[5] || p[4] || "")}</td>
       </tr>
     `).join("");
@@ -414,19 +455,19 @@ function selectTransactionAction(txType) {
     const isP1ToP2 = btn.classList.contains("transfer-p1-to-p2");
     const isP2ToP1 = btn.classList.contains("transfer-p2-to-p1");
 
-    let cls = "tx-action-btn rounded-2xl border-2 font-bold text-xs flex flex-col items-center justify-center transition ";
+    let cls = "tx-action-btn rounded-xl border font-bold text-xs flex flex-col items-center justify-center transition ";
     if (isP1ToP2) {
-      cls += "transfer-p1-to-p2 h-22 p-3 gap-1 ";
+      cls += "transfer-p1-to-p2 h-22 p-3 gap-1 border-blue-500/40 bg-blue-500/10 text-blue-200 ";
     } else if (isP2ToP1) {
-      cls += "transfer-p2-to-p1 h-22 p-3 gap-1 ";
+      cls += "transfer-p2-to-p1 h-22 p-3 gap-1 border-emerald-500/40 bg-emerald-500/10 text-emerald-200 ";
     } else {
-      cls += "h-20 p-3 gap-1.5 bg-white text-slate-700 hover:bg-slate-50 border-slate-200 ";
+      cls += "h-20 p-3 gap-1.5 bg-[#161B22] text-slate-200 hover:border-slate-500 border-slate-700 ";
     }
 
     if (isSel) {
-      cls += "ring-4 ring-slate-900/20 scale-[1.02] shadow-md ";
+      cls += "ring-2 ring-[#F22B00] border-[#F22B00] scale-[1.02] shadow-lg ";
       if (!isP1ToP2 && !isP2ToP1) {
-        cls = "tx-action-btn h-20 p-3 rounded-2xl border-2 border-slate-900 bg-slate-900 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1.5 shadow-lg transition scale-[1.01] ";
+        cls = "tx-action-btn h-20 p-3 rounded-xl border-2 border-[#F22B00] bg-[#F22B00]/15 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1.5 shadow-lg transition scale-[1.01] ";
       }
     }
 
@@ -450,11 +491,11 @@ function selectTransactionAction(txType) {
 function setTxScanBehavior(mode) {
   scanBehaviorMode = mode;
   document.getElementById("btnTxSingle").className = mode === "single"
-    ? "h-10 px-3 rounded-xl font-extrabold text-xs bg-slate-900 text-white flex items-center justify-center gap-1.5 transition"
-    : "h-10 px-3 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1.5 transition";
+    ? "h-10 px-3 rounded-lg font-extrabold text-xs bg-[#F22B00] text-white flex items-center justify-center gap-1.5 transition"
+    : "h-10 px-3 rounded-lg font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5 transition";
   document.getElementById("btnTxBatch").className = mode === "batch"
-    ? "h-10 px-3 rounded-xl font-extrabold text-xs bg-slate-900 text-white flex items-center justify-center gap-1.5 transition"
-    : "h-10 px-3 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1.5 transition";
+    ? "h-10 px-3 rounded-lg font-extrabold text-xs bg-[#F22B00] text-white flex items-center justify-center gap-1.5 transition"
+    : "h-10 px-3 rounded-lg font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5 transition";
 }
 
 function startTransactionScan() {
@@ -493,11 +534,11 @@ function stopTransactionScan() {
 function switchTxInputMode(mode) {
   const isCam = mode === "camera";
   document.getElementById("tabTxCam").className = isCam
-    ? "h-11 rounded-xl font-extrabold text-xs bg-white text-slate-900 shadow-xs flex items-center justify-center gap-2 transition"
-    : "h-11 rounded-xl font-bold text-xs text-slate-500 flex items-center justify-center gap-2 transition";
+    ? "h-10 rounded-lg font-extrabold text-xs bg-[#262F3D] text-white shadow-xs flex items-center justify-center gap-2 transition"
+    : "h-10 rounded-lg font-bold text-xs text-slate-400 flex items-center justify-center gap-2 transition";
   document.getElementById("tabTxManual").className = !isCam
-    ? "h-11 rounded-xl font-extrabold text-xs bg-white text-slate-900 shadow-xs flex items-center justify-center gap-2 transition"
-    : "h-11 rounded-xl font-bold text-xs text-slate-500 flex items-center justify-center gap-2 transition";
+    ? "h-10 rounded-lg font-extrabold text-xs bg-[#262F3D] text-white shadow-xs flex items-center justify-center gap-2 transition"
+    : "h-10 rounded-lg font-bold text-xs text-slate-400 flex items-center justify-center gap-2 transition";
 
   document.getElementById("txCameraBox").classList.toggle("hidden", !isCam);
   document.getElementById("txManualBox").classList.toggle("hidden", isCam);
@@ -597,16 +638,16 @@ function renderTxSessionHistory() {
   const box = document.getElementById("txHistoryList");
   document.getElementById("txSessionCount").innerText = `${txSessionHistory.length} Unit`;
   if (txSessionHistory.length === 0) {
-    box.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-4">Arahkan kamera ke QR Packaging — otomatis tersimpan.</p>';
+    box.innerHTML = '<p class="text-xs text-slate-500 italic text-center py-4">Arahkan kamera ke QR Packaging — otomatis tersimpan.</p>';
     return;
   }
   box.innerHTML = txSessionHistory.map((item) => `
-    <div class="flex items-center justify-between bg-emerald-50/70 border border-emerald-200 px-3.5 py-2.5 rounded-2xl">
+    <div class="flex items-center justify-between bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2.5 rounded-xl">
       <div>
-        <p class="text-xs font-extrabold text-slate-900">${item.id}</p>
-        <p class="text-[10px] font-bold text-emerald-700">${item.tx}</p>
+        <p class="text-xs font-extrabold text-white">${item.id}</p>
+        <p class="text-[10px] font-bold text-emerald-400">${item.tx}</p>
       </div>
-      <span class="text-[10px] font-bold text-slate-400">${item.time}</span>
+      <span class="text-[10px] font-bold text-slate-400 tabular-nums">${item.time}</span>
     </div>
   `).join("");
 }
@@ -657,11 +698,11 @@ function finishOpnameSession() {
 function switchOpnameInputMode(mode) {
   const isCam = mode === "camera";
   document.getElementById("tabOpCam").className = isCam
-    ? "h-11 rounded-xl font-extrabold text-xs bg-white text-slate-900 shadow-xs flex items-center justify-center gap-2 transition"
-    : "h-11 rounded-xl font-bold text-xs text-slate-500 flex items-center justify-center gap-2 transition";
+    ? "h-10 rounded-lg font-extrabold text-xs bg-[#262F3D] text-white shadow-xs flex items-center justify-center gap-2 transition"
+    : "h-10 rounded-lg font-bold text-xs text-slate-400 flex items-center justify-center gap-2 transition";
   document.getElementById("tabOpManual").className = !isCam
-    ? "h-11 rounded-xl font-extrabold text-xs bg-white text-slate-900 shadow-xs flex items-center justify-center gap-2 transition"
-    : "h-11 rounded-xl font-bold text-xs text-slate-500 flex items-center justify-center gap-2 transition";
+    ? "h-10 rounded-lg font-extrabold text-xs bg-[#262F3D] text-white shadow-xs flex items-center justify-center gap-2 transition"
+    : "h-10 rounded-lg font-bold text-xs text-slate-400 flex items-center justify-center gap-2 transition";
 
   document.getElementById("opCameraBox").classList.toggle("hidden", !isCam);
   document.getElementById("opManualBox").classList.toggle("hidden", isCam);
@@ -762,25 +803,25 @@ function renderOpnameReconciliation() {
 
   const listEl = document.getElementById("opScannedList");
   listEl.innerHTML = opnameSession.scannedList.length === 0
-    ? '<p class="text-xs text-slate-400 italic text-center py-4">Belum ada rak di-scan pada station ini.</p>'
+    ? '<p class="text-xs text-slate-500 italic text-center py-4">Belum ada rak di-scan pada station ini.</p>'
     : opnameSession.scannedList.map((x) => `
-      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs">
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
         <div>
-          <span class="font-extrabold text-slate-900">${x.id}</span>
-          <span class="text-[10px] text-slate-500 ml-1">(${x.tipe})</span>
-          ${x.synced ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold">Disinkronkan</span>' : ""}
+          <span class="font-extrabold text-white">${x.id}</span>
+          <span class="text-[10px] text-slate-400 ml-1">(${x.tipe})</span>
+          ${x.synced ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">Disinkronkan</span>' : ""}
         </div>
-        <span class="text-[10px] font-bold text-emerald-700">✓ ${x.time}</span>
+        <span class="text-[10px] font-bold text-emerald-400 tabular-nums">✓ ${x.time}</span>
       </div>
     `).join("");
 
   const missingEl = document.getElementById("opMissingList");
   missingEl.innerHTML = missingItems.length === 0
-    ? '<p class="text-xs text-emerald-600 font-bold text-center py-3">Semua unit tercatat pada station ini sudah ditemukan!</p>'
+    ? '<p class="text-xs text-emerald-400 font-bold text-center py-3">Semua unit tercatat pada station ini sudah ditemukan!</p>'
     : missingItems.map((m) => `
-      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50/70 border border-rose-200 text-xs">
-        <span class="font-extrabold text-rose-800">${m[0]}</span>
-        <span class="text-[10px] text-rose-600 font-semibold">${m[1]}</span>
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs">
+        <span class="font-extrabold text-rose-300">${m[0]}</span>
+        <span class="text-[10px] text-rose-400 font-semibold">${m[1]}</span>
       </div>
     `).join("");
 }
@@ -791,8 +832,8 @@ function renderOpnameReconciliation() {
 function switchMasterTab(tab) {
   ["packaging", "station", "user"].forEach((t) => {
     document.getElementById(`mTab-${t}`).className = t === tab
-      ? "h-10 px-4 rounded-xl font-extrabold text-xs bg-slate-900 text-white shadow-xs shrink-0 transition"
-      : "h-10 px-4 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200 shrink-0 transition";
+      ? "h-9 px-4 rounded-xl font-extrabold text-xs bg-[#F22B00] text-white shadow-xs shrink-0 transition"
+      : "h-9 px-4 rounded-xl font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 shrink-0 transition";
     document.getElementById(`mView-${t}`).classList.toggle("hidden", t !== tab);
   });
 }
@@ -878,16 +919,16 @@ function renderMasterDataTables() {
   const packBody = document.getElementById("masterPackBody");
   if (packBody) {
     packBody.innerHTML = (cachedDb.packaging || []).map((p) => `
-      <tr class="hover:bg-slate-50">
-        <td class="py-2.5 px-3"><input type="checkbox" class="qr-check w-4 h-4 accent-slate-900" data-id="${p[0]}" data-tipe="${p[1]}" data-plant="${p[2]}" onchange="App.updateQrSelectedCount()"></td>
-        <td class="py-2.5 px-2 font-extrabold text-slate-900">${p[0]}</td>
-        <td class="py-2.5 px-2">${p[1]}</td>
-        <td class="py-2.5 px-2 font-bold">${p[2]}</td>
+      <tr class="hover:bg-[#262F3D]/70">
+        <td class="py-2.5 px-3"><input type="checkbox" class="qr-check w-4 h-4 accent-[#F22B00]" data-id="${p[0]}" data-tipe="${p[1]}" data-plant="${p[2]}" onchange="App.updateQrSelectedCount()"></td>
+        <td class="py-2.5 px-2 font-bold text-white tabular-nums">${p[0]}</td>
+        <td class="py-2.5 px-2 text-slate-300">${p[1]}</td>
+        <td class="py-2.5 px-2 font-semibold text-slate-200">${p[2]}</td>
         <td class="py-2.5 px-2">${getStatusBadgeHTML(p[3])}</td>
         <td class="py-2.5 px-3 text-center">
           <div class="inline-flex gap-1">
-            <button onclick="App.printQrLabels([{id:'${p[0]}',tipe:'${p[1]}',plant:'${p[2]}'}])" class="p-1.5 text-slate-700 hover:bg-slate-100 rounded-lg" title="Cetak QR"><i data-lucide="printer" class="w-4 h-4"></i></button>
-            <button onclick="App.confirmDeleteRow('Master_Packaging','${p[0]}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <button onclick="App.printQrLabels([{id:'${p[0]}',tipe:'${p[1]}',plant:'${p[2]}'}])" class="p-1.5 text-slate-300 hover:bg-slate-700 rounded-lg" title="Cetak QR"><i data-lucide="printer" class="w-4 h-4"></i></button>
+            <button onclick="App.confirmDeleteRow('Master_Packaging','${p[0]}')" class="p-1.5 text-rose-400 hover:bg-rose-500/15 rounded-lg" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         </td>
       </tr>
@@ -897,13 +938,13 @@ function renderMasterDataTables() {
   const stBody = document.getElementById("masterStationBody");
   if (stBody) {
     stBody.innerHTML = (cachedDb.stations || []).map((s) => `
-      <tr class="hover:bg-slate-50">
-        <td class="py-2.5 px-3 font-bold">${s[0]}</td>
-        <td class="py-2.5 px-2 font-extrabold text-slate-900">${s[1]}</td>
-        <td class="py-2.5 px-2 font-bold text-indigo-700">${s[2]}</td>
-        <td class="py-2.5 px-2 text-slate-500">${s[3]}</td>
+      <tr class="hover:bg-[#262F3D]/70">
+        <td class="py-2.5 px-3 font-bold text-white">${s[0]}</td>
+        <td class="py-2.5 px-2 font-bold text-slate-200">${s[1]}</td>
+        <td class="py-2.5 px-2 font-bold text-indigo-300">${s[2]}</td>
+        <td class="py-2.5 px-2 text-slate-400">${s[3]}</td>
         <td class="py-2.5 px-3 text-center">
-          <button onclick="App.confirmDeleteRow('Master_Station','${s[0]}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <button onclick="App.confirmDeleteRow('Master_Station','${s[0]}')" class="p-1.5 text-rose-400 hover:bg-rose-500/15 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </td>
       </tr>
     `).join("");
@@ -912,13 +953,13 @@ function renderMasterDataTables() {
   const usrBody = document.getElementById("masterUserBody");
   if (usrBody) {
     usrBody.innerHTML = (cachedDb.users || []).map((u) => `
-      <tr class="hover:bg-slate-50">
-        <td class="py-2.5 px-3 font-bold">${u[0]}</td>
-        <td class="py-2.5 px-2 font-extrabold text-slate-900">${u[1]}</td>
-        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${u[3] === "Admin" ? "bg-purple-100 text-purple-700" : "bg-emerald-100 text-emerald-700"}">${u[3]}</span></td>
-        <td class="py-2.5 px-2 font-semibold">${u[4] || "Plant-1"}</td>
+      <tr class="hover:bg-[#262F3D]/70">
+        <td class="py-2.5 px-3 font-bold text-white">${u[0]}</td>
+        <td class="py-2.5 px-2 font-bold text-slate-200">${u[1]}</td>
+        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${u[3] === "Admin" ? "bg-purple-500/20 text-purple-300 border border-purple-500/30" : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"}">${u[3]}</span></td>
+        <td class="py-2.5 px-2 font-semibold text-slate-300">${u[4] || "Plant-1"}</td>
         <td class="py-2.5 px-3 text-center">
-          <button onclick="App.confirmDeleteRow('Master_User','${u[0]}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <button onclick="App.confirmDeleteRow('Master_User','${u[0]}')" class="p-1.5 text-rose-400 hover:bg-rose-500/15 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </td>
       </tr>
     `).join("");
@@ -978,12 +1019,12 @@ function printQrLabels(items) {
 <head>
   <title>Cetak Label QR WIP - PT. KBI</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #f1f5f9; display: flex; flex-direction: column; align-items: center; }
-    .bar { position: sticky; top: 0; width: 100%; background: #fff; padding: 14px 24px; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; }
-    .btn { background: #0f172a; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 800; cursor: pointer; }
-    select { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-weight: 700; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #161B22; display: flex; flex-direction: column; align-items: center; }
+    .bar { position: sticky; top: 0; width: 100%; background: #11161D; color: #fff; padding: 14px 24px; border-bottom: 1px solid #2D3748; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; }
+    .btn { background: #F22B00; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    select { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #1E2530; color: #fff; font-weight: 700; }
     .grid { display: flex; flex-direction: column; gap: 20px; padding: 24px; }
-    .qr-label { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; page-break-after: always; box-sizing: border-box; }
+    .qr-label { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; page-break-after: always; box-sizing: border-box; }
     .size-a6 { width: 105mm; height: 148mm; padding: 10mm 6mm; }
     .size-a5 { width: 148mm; height: 210mm; padding: 14mm 10mm; }
     .label-header { width: 100%; text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 6px; }
@@ -1050,19 +1091,19 @@ function renderAuditLogsTable() {
   const tbody = document.getElementById("auditLogsBody");
   if (!tbody) return;
   if (filtered.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400 italic">Belum ada catatan aktivitas yang sesuai.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-500 italic">Belum ada catatan aktivitas yang sesuai.</td></tr>';
     return;
   }
 
   tbody.innerHTML = filtered.map((l) => `
-    <tr class="hover:bg-slate-50">
-      <td class="py-2.5 px-3 text-slate-500 font-semibold whitespace-nowrap">${l[0]}</td>
-      <td class="py-2.5 px-2 font-extrabold text-slate-900">${l[1]}</td>
+    <tr class="hover:bg-[#262F3D]/70">
+      <td class="py-2.5 px-3 text-slate-400 font-semibold whitespace-nowrap tabular-nums">${l[0]}</td>
+      <td class="py-2.5 px-2 font-bold text-white tabular-nums">${l[1]}</td>
       <td class="py-2.5 px-2">${getActivityBadgeHTML(l[2])}</td>
-      <td class="py-2.5 px-2 text-slate-600 font-semibold">${l[3]}</td>
-      <td class="py-2.5 px-2 text-slate-800 font-bold">${l[4]}</td>
-      <td class="py-2.5 px-2 text-indigo-700 font-bold">${l[5] || "-"}</td>
-      <td class="py-2.5 px-2 text-slate-600">${l[6]}</td>
+      <td class="py-2.5 px-2 text-slate-300 font-semibold">${l[3]}</td>
+      <td class="py-2.5 px-2 text-white font-bold">${l[4]}</td>
+      <td class="py-2.5 px-2 text-indigo-300 font-bold">${l[5] || "-"}</td>
+      <td class="py-2.5 px-2 text-slate-300">${l[6]}</td>
       <td class="py-2.5 px-3 italic text-slate-400">${l[7]}</td>
     </tr>
   `).join("");
