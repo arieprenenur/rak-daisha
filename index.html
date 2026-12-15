@@ -109,6 +109,29 @@
     </div>
   </div>
 
+  <!-- MODAL RINCIAN KARTU KPI -->
+  <div id="cardDetailModal" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div>
+          <h3 id="cardDetailTitle" class="text-base font-black text-slate-900">Detail Kategori</h3>
+          <p id="cardDetailSubtitle" class="text-xs text-slate-500 font-medium mt-0.5">Rincian lokasi dan nomor unit</p>
+        </div>
+        <button onclick="App.closeCardDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Tutup rincian">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="cardDetailBody" class="mt-4 space-y-3 overflow-y-auto pr-1 text-xs"></div>
+
+      <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+        <button onclick="App.closeCardDetailModal()" class="h-10 px-4 rounded-xl bg-slate-900 text-white font-extrabold text-xs hover:bg-slate-800 transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- DESKTOP FIXED SIDEBAR (>= 768px)                                      -->
   <!-- ===================================================================== -->
@@ -185,14 +208,14 @@
         <!-- MENU 1: LIVE MONITOR PACKAGING                                  -->
         <!-- =============================================================== -->
         <section id="section-monitor" class="app-section space-y-6">
-          <!-- KPI Cards -->
+          <!-- KPI Cards (Klik untuk lihat rincian lokasi & nomor unit) -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div onclick="App.openCardDetail('plant1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant1');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-emerald-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">KBI Plant-1</p>
                   <h3 id="kpiPlant1" class="text-3xl font-black text-slate-900 mt-1">0</h3>
-                  <p class="text-[11px] text-emerald-600 font-bold mt-1">In-Plant Normal</p>
+                  <p class="text-[11px] text-emerald-600 font-bold mt-1">In-Plant Normal &bull; Klik detail</p>
                 </div>
                 <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                   <i data-lucide="factory" class="w-5 h-5"></i>
@@ -200,12 +223,12 @@
               </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div onclick="App.openCardDetail('plant2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant2');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-indigo-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">KBI Plant-2</p>
                   <h3 id="kpiPlant2" class="text-3xl font-black text-slate-900 mt-1">0</h3>
-                  <p class="text-[11px] text-indigo-600 font-bold mt-1">In-Plant Normal</p>
+                  <p class="text-[11px] text-indigo-600 font-bold mt-1">In-Plant Normal &bull; Klik detail</p>
                 </div>
                 <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                   <i data-lucide="building-2" class="w-5 h-5"></i>
@@ -213,12 +236,12 @@
               </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div onclick="App.openCardDetail('abnormality')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('abnormality');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-blue-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Abnormality Cust</p>
                   <h3 id="kpiAbnormality" class="text-3xl font-black text-blue-600 mt-1">0</h3>
-                  <p class="text-[11px] text-slate-500 font-medium mt-1">Sedang di Customer</p>
+                  <p class="text-[11px] text-blue-600 font-semibold mt-1">Sedang di Customer &bull; Klik detail</p>
                 </div>
                 <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
                   <i data-lucide="truck" class="w-5 h-5"></i>
@@ -226,12 +249,12 @@
               </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div onclick="App.openCardDetail('ng')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('ng');}" class="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-rose-300 shadow-xs hover:shadow-md cursor-pointer transition text-left">
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Rusak / Hilang</p>
                   <h3 id="kpiRusakHilang" class="text-3xl font-black text-rose-600 mt-1">0</h3>
-                  <p class="text-[11px] text-slate-500 font-medium mt-1">Total Aset: <strong id="kpiTotalUnit">0 Unit</strong></p>
+                  <p class="text-[11px] text-slate-500 font-medium mt-1">Total Aset: <button type="button" onclick="event.stopPropagation();App.openCardDetail('total');" class="font-extrabold text-slate-800 underline decoration-dotted hover:text-slate-950"><span id="kpiTotalUnit">0 Unit</span></button></p>
                 </div>
                 <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
                   <i data-lucide="alert-octagon" class="w-5 h-5"></i>
@@ -445,7 +468,7 @@
             <div id="txManualBox" class="hidden bg-white p-4 rounded-3xl border border-slate-200 space-y-3">
               <label for="txManualInput" class="block text-[11px] font-bold text-slate-500 uppercase">Input / Scan Barcode ID Packaging</label>
               <div class="flex gap-2">
-                <input type="text" id="txManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualTx();}" class="flex-1 h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-black uppercase" placeholder="Contoh: RACK-4L45W-001">
+                <input type="text" id="txManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualTx();}" class="flex-1 h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-black uppercase" placeholder="Contoh: RACK-DAISHA-001">
                 <button type="button" onclick="App.submitManualTx()" class="h-12 px-4 bg-emerald-600 text-white font-bold rounded-xl text-xs">Simpan</button>
               </div>
             </div>
@@ -467,7 +490,7 @@
           <div id="opnameSetupCard" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-5">
             <div class="border-b border-slate-100 pb-3">
               <h3 class="text-sm font-extrabold text-slate-900">Sesi Stock Opname Packaging WIP</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5">Pilih Plant dan Station detail (Empty Area, Blowmolding, Storage, Finishing) yang akan dihitung fisiknya</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Pilih Plant dan Station detail (Empty Area, Storage WIP, Storage FG, Part NG) yang akan dihitung fisiknya</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -570,7 +593,7 @@
             <div id="opManualBox" class="hidden bg-white p-4 rounded-3xl border border-slate-200 space-y-3">
               <label for="opManualInput" class="block text-[11px] font-bold text-slate-500 uppercase">Input / Scan ID Packaging Opname</label>
               <div class="flex gap-2">
-                <input type="text" id="opManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualOpname();}" class="flex-1 h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-black uppercase" placeholder="Contoh: RACK-4L45W-001">
+                <input type="text" id="opManualInput" onkeydown="if(event.key==='Enter'){event.preventDefault();App.submitManualOpname();}" class="flex-1 h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-black uppercase" placeholder="Contoh: RACK-DAISHA-001">
                 <button type="button" onclick="App.submitManualOpname()" class="h-12 px-4 bg-indigo-600 text-white font-bold rounded-xl text-xs">Verifikasi</button>
               </div>
             </div>
@@ -605,11 +628,11 @@
               <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Registrasi Packaging Baru</h3>
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tipe Packaging</label>
-                <input type="text" id="newPackType" onkeyup="App.updateAutoPackagingId()" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold uppercase" placeholder="Contoh: RACK-4L45W">
+                <input type="text" id="newPackType" onkeyup="App.updateAutoPackagingId()" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold uppercase" placeholder="Contoh: RACK-DAISHA">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">ID Packaging</label>
-                <input type="text" id="newPackId" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold uppercase" placeholder="RACK-4L45W-004">
+                <input type="text" id="newPackId" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold uppercase" placeholder="RACK-DAISHA-001">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Plant Penempatan Awal</label>
@@ -663,11 +686,11 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Nama Station WIP</label>
-                <input type="text" id="newStationName" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" placeholder="Empty Area / Blowmolding / Storage / Finishing">
+                <input type="text" id="newStationName" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" placeholder="Empty Area / Storage WIP / Storage FG / Part NG">
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Keterangan</label>
-                <input type="text" id="newStationNote" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs" placeholder="Area line produksi...">
+                <input type="text" id="newStationNote" class="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs" placeholder="Area penyimpanan rak...">
               </div>
               <button onclick="App.handleAddStation()" class="w-full h-11 bg-slate-900 text-white font-extrabold rounded-xl text-xs">Simpan Station</button>
             </div>
@@ -800,26 +823,5 @@
   <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-40 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(15,23,42,0.06)]"></nav>
 
   <script type="module" src="/js/app.js"></script>
-  <div id="cardDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-  <div class="bg-white rounded-3xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
-    <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
-      <div>
-        <h3 id="cardDetailTitle" class="text-base font-black text-slate-900">Detail Kategori</h3>
-        <p id="cardDetailSubtitle" class="text-xs text-slate-500 font-medium mt-0.5">Rincian lokasi dan nomor unit</p>
-      </div>
-      <button onclick="App.closeCardDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <div id="cardDetailBody" class="mt-4 space-y-3 overflow-y-auto pr-1 text-xs"></div>
-
-    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
-      <button onclick="App.closeCardDetailModal()" class="h-10 px-4 rounded-xl bg-slate-900 text-white font-extrabold text-xs hover:bg-slate-800 transition">
-        Tutup
-      </button>
-    </div>
-  </div>
-</div>
 </body>
 </html>
