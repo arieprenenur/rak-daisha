@@ -797,5 +797,17 @@
   <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-40 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(15,23,42,0.06)]"></nav>
 
   <script type="module" src="/js/app.js"></script>
+  <script>
+  (function () {
+    const footerEl = document.querySelector('footer, .app-footer');
+    if (footerEl && !footerEl.dataset.formatted2Line) {
+      footerEl.dataset.formatted2Line = '1';
+      footerEl.innerHTML = `
+        <span class="footer-line-1">&copy; 2026 &middot; WIP Packaging Control System</span>
+        <span class="footer-line-2">PT. Kyoraku Blowmolding Indonesia</span>
+      `;
+    }
+  })();
+</script>
 </body>
 </html>
