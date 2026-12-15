@@ -135,9 +135,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- DESKTOP SLIM ICON SIDEBAR (>= 768px)                                  -->
-  <!-- ===================================================================== -->
+  <!-- DESKTOP SLIM ICON SIDEBAR (>= 768px) -->
   <aside class="hidden md:flex flex-col items-center w-16 bg-[#11161D] border-r border-slate-800/90 shrink-0 sticky top-0 h-screen z-30 py-3">
     <button onclick="App.navigateTo('monitor')" class="w-10 h-10 rounded-xl bg-[#1E2530] border border-slate-700/80 flex items-center justify-center mb-4 hover:border-slate-500 transition" title="WIP Packaging Control - PT. KBI">
       <img src="/icons/icon.svg" alt="Logo PT. KBI" class="w-6 h-6 rounded">
@@ -153,9 +151,7 @@
     </div>
   </aside>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT SHELL                                                    -->
-  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT SHELL -->
   <div class="flex-1 flex flex-col min-w-0 pb-24 md:pb-6 justify-between">
     <div>
       <!-- BANNER MODE PREVIEW -->
@@ -215,7 +211,6 @@
             <div onclick="App.openCardDetail('plant1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant1');}" class="kpi-card-emerald relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-emerald-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-sm font-semibold text-slate-200">KBI Plant-1</span>
-                <!-- <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Emerald</span> -->
               </div>
               <div class="mt-4 mb-3 flex items-baseline gap-2 relative z-10">
                 <h3 id="kpiPlant1" class="text-4xl font-extrabold text-white tabular-nums tracking-tight">0</h3>
@@ -232,7 +227,6 @@
             <div onclick="App.openCardDetail('plant2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('plant2');}" class="kpi-card-indigo relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-indigo-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-sm font-semibold text-slate-200">KBI Plant-2</span>
-                <!-- <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Indigo</span> -->
               </div>
               <div class="mt-4 mb-3 flex items-baseline gap-2 relative z-10">
                 <h3 id="kpiPlant2" class="text-4xl font-extrabold text-white tabular-nums tracking-tight">0</h3>
@@ -245,11 +239,10 @@
               <i data-lucide="building-2" class="w-16 h-16 text-indigo-400/10 absolute right-3 bottom-3 pointer-events-none"></i>
             </div>
 
-            <!-- Card 3: Abnormality Cust (SLA) -->
+            <!-- Card 3: Abnormality -->
             <div onclick="App.openCardDetail('abnormality')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('abnormality');}" class="kpi-card-sla relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-amber-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-sm font-semibold text-slate-200">Abnormality</span>
-                   <!-- <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700/80 text-slate-300 border border-slate-600/70">SLA</span> -->
               </div>
               <div class="mt-4 mb-2 flex items-center justify-between gap-2 relative z-10">
                 <div class="flex items-baseline gap-2">
@@ -262,7 +255,7 @@
               </div>
               <div class="space-y-1.5 relative z-10">
                 <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
-                  <span id="kpiAbnTopLoc">Klik lihat lokasi customer</span>
+                  <span id="kpiAbnTopLoc">Klik lihat lokasi abnormality</span>
                   <span id="kpiAbnSlaLabel">SLA 7 Hari</span>
                 </div>
                 <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -275,7 +268,6 @@
             <div onclick="App.openCardDetail('ng')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCardDetail('ng');}" class="kpi-card-rose relative overflow-hidden bg-[#1E2530] rounded-xl border border-slate-700/70 hover:border-rose-500/60 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/20">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-sm font-semibold text-slate-200">Rusak / Hilang</span>
-                <!-- <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">Rose</span> -->
               </div>
               <div class="mt-4 mb-3 flex items-baseline gap-2 relative z-10">
                 <h3 id="kpiRusakHilang" class="text-4xl font-extrabold text-white tabular-nums tracking-tight">0</h3>
@@ -364,13 +356,13 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- MENU 2: SCAN PACKAGING (TRANSFER PLANT & ABNORMALITY CUSTOMER)  -->
+        <!-- MENU 2: SCAN PACKAGING (TRANSFER PLANT, ABNORMALITY & REPAIR)   -->
         <!-- =============================================================== -->
         <section id="section-scanner" class="app-section hidden max-w-xl mx-auto space-y-4">
           <div id="txSetupCard" class="bg-[#1E2530] p-5 sm:p-6 rounded-2xl border border-slate-700/70 shadow-lg space-y-5">
             <div class="border-b border-slate-700/70 pb-3">
               <h3 class="text-sm font-extrabold text-white">1. Pilih Jenis Transaksi Packaging</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">Transfer antar-plant (Plant-1 ⇄ Plant-2) atau abnormality ke customer</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Transfer antar-plant (Plant-1 ⇄ Plant-2), abnormality customer, atau laporan rusak &amp; selesai repair</p>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -400,8 +392,8 @@
                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
                 <span>Selesai Repair</span>
               </button>
-              <button type="button" onclick="App.selectTransactionAction('Hilang')" data-tx="Hilang" class="tx-action-btn h-20 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-1.5 transition">
-                <i data-lucide="help-circle" class="w-5 h-5 text-rose-400"></i>
+              <button type="button" onclick="App.selectTransactionAction('Hilang')" data-tx="Hilang" class="tx-action-btn col-span-2 h-14 p-3 rounded-xl border border-slate-700 bg-[#161B22] text-slate-200 hover:border-rose-500/60 font-bold text-xs flex items-center justify-center gap-2 transition">
+                <i data-lucide="help-circle" class="w-4 h-4 text-rose-400"></i>
                 <span>Laporkan Hilang</span>
               </button>
             </div>
@@ -419,28 +411,37 @@
               </datalist>
             </div>
 
+            <!-- Pilihan Plant Penerima saat Kembali dari Customer -->
+            <div id="txReturnPlantWrapper" class="hidden bg-emerald-500/10 p-3.5 rounded-xl border border-emerald-500/30 space-y-1.5">
+              <label for="txReturnPlantSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase">Diterima Kembali di Plant</label>
+              <select id="txReturnPlantSelect" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
+                <option value="Plant-1">KBI Plant-1</option>
+                <option value="Plant-2">KBI Plant-2</option>
+              </select>
+            </div>
+
             <!-- Pilihan Plant & Station saat Selesai Repair -->
-<div id="txRepairWrapper" class="hidden bg-emerald-500/10 p-3.5 rounded-xl border border-emerald-500/30 grid grid-cols-1 sm:grid-cols-2 gap-3">
-  <div>
-    <label for="txRepairPlantSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase mb-1">Masuk Kembali ke Plant</label>
-    <select id="txRepairPlantSelect" class="w-full h-11 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
-      <option value="Plant-1">KBI Plant-1</option>
-      <option value="Plant-2">KBI Plant-2</option>
-    </select>
-  </div>
-  <div>
-    <label for="txRepairStationSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase mb-1">Station Awal</label>
-    <select id="txRepairStationSelect" class="w-full h-11 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
-      <option value="Empty Area">Empty Area</option>
-      <option value="Storage WIP">Storage WIP</option>
-      <option value="Storage FG">Storage FG</option>
-    </select>
-  </div>
-</div>
-            
+            <div id="txRepairWrapper" class="hidden bg-emerald-500/10 p-3.5 rounded-xl border border-emerald-500/30 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="txRepairPlantSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase mb-1">Masuk Kembali ke Plant</label>
+                <select id="txRepairPlantSelect" class="w-full h-11 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
+                  <option value="Plant-1">KBI Plant-1</option>
+                  <option value="Plant-2">KBI Plant-2</option>
+                </select>
+              </div>
+              <div>
+                <label for="txRepairStationSelect" class="block text-[11px] font-extrabold text-emerald-300 uppercase mb-1">Station Awal</label>
+                <select id="txRepairStationSelect" class="w-full h-11 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
+                  <option value="Empty Area">Empty Area</option>
+                  <option value="Storage WIP">Storage WIP</option>
+                  <option value="Storage FG">Storage FG</option>
+                </select>
+              </div>
+            </div>
+
             <div>
               <label for="txNotesInput" class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">Catatan Transaksi (Opsional)</label>
-              <input type="text" id="txNotesInput" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-medium text-white" placeholder="Contoh: Surat jalan #123 / Alasan abnormality...">
+              <input type="text" id="txNotesInput" class="w-full h-11 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-medium text-white" placeholder="Contoh: Surat jalan #123 / Keterangan repair...">
             </div>
 
             <div class="bg-[#161B22] p-3.5 rounded-xl border border-slate-700/80 space-y-2">
@@ -643,7 +644,7 @@
             <!-- Daftar Cocok vs Belum Ter-Scan -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-2.5">
-                <h4 class="text-xs font-extrabold text-emerald-400">✓ Sudah Ter-Scan Fisik</h4>
+                <h4 class="text-xs font-extrabold text-emerald-400">&check; Sudah Ter-Scan Fisik</h4>
                 <div id="opScannedList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
               </div>
               <div class="bg-[#1E2530] p-4 rounded-2xl border border-slate-700/70 space-y-2.5">
@@ -659,7 +660,7 @@
         <!-- =============================================================== -->
         <section id="section-master" class="app-section hidden space-y-5">
           <div class="flex gap-2 overflow-x-auto pb-1">
-            <button onclick="App.switchMasterTab('packaging')" id="mTab-packaging" class="h-9 px-4 rounded-xl font-extrabold text-xs bg-[#F22B00] text-white shadow-xs shrink-0">Master Packaging & Cetak QR</button>
+            <button onclick="App.switchMasterTab('packaging')" id="mTab-packaging" class="h-9 px-4 rounded-xl font-extrabold text-xs bg-[#F22B00] text-white shadow-xs shrink-0">Master Packaging &amp; Cetak QR</button>
             <button onclick="App.switchMasterTab('station')" id="mTab-station" class="h-9 px-4 rounded-xl font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 shrink-0">Master Station Opname</button>
             <button onclick="App.switchMasterTab('user')" id="mTab-user" class="h-9 px-4 rounded-xl font-bold text-xs bg-[#1E2530] text-slate-300 border border-slate-700 shrink-0">Master User</button>
           </div>
@@ -816,8 +817,8 @@
           <div class="bg-[#1E2530] p-4 sm:p-5 rounded-xl border border-slate-700/70 shadow-lg space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/70 pb-4">
               <div>
-                <h3 class="text-sm font-extrabold text-white">Audit Log Pergerakan & Stock Opname</h3>
-                <p class="text-[11px] text-slate-400 font-medium">Rekam jejak transfer Plant-1 ⇄ Plant-2, Abnormality Customer & Stock Opname</p>
+                <h3 class="text-sm font-extrabold text-white">Audit Log Pergerakan &amp; Stock Opname</h3>
+                <p class="text-[11px] text-slate-400 font-medium">Rekam jejak transfer Plant-1 ⇄ Plant-2, Abnormality Customer, Selesai Repair &amp; Stock Opname</p>
               </div>
               <div class="flex items-center gap-2">
                 <select id="logTypeFilter" onchange="App.renderAuditLogsTable()" class="h-9 px-3 bg-[#161B22] border border-slate-700 rounded-lg text-xs font-bold text-slate-200">
@@ -825,6 +826,7 @@
                   <option value="Transfer">Transfer Antar-Plant</option>
                   <option value="Abnormality">Abnormality Customer</option>
                   <option value="Kembali">Kembali ke Plant</option>
+                  <option value="Repair">Selesai Repair</option>
                   <option value="Opname">Stock Opname</option>
                   <option value="Rusak">Rusak / Hilang</option>
                 </select>
