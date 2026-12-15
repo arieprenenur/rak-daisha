@@ -1,86 +1,117 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* =========================================================
+   DAISHA WIP PACKAGING - RESPONSIVE, TRANSFER COLOR & FOOTER
+   ========================================================= */
 
-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: #f8fafc; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-@keyframes scanline {
-  0%, 100% { top: 14%; }
-  50% { top: 84%; }
-}
-
-.scanner-laser {
-  animation: scanline 2.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scanner-laser,
-  .animate-pulse,
-  .animate-ping,
-  .animate-spin {
-    animation: none !important;
-  }
-}
-/* Responsif penuh sesuai device */
+/* 1. Pastikan layout mengikuti lebar layar device (HP & Desktop) */
+html,
+body,
+#app,
+#root,
+.app,
 .app-container,
+.main-container,
 .main-content,
-.page-wrapper {
-  width: 100%;
-  max-width: 100%;
+.content,
+.page-wrapper,
+.container,
+.container-fluid {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
-/* Warna tegas & anti-patah angka untuk Transfer Plant-1 <-> Plant-2 */
-[data-action*="1"][data-action*="2"],
-[data-mode*="P1"][data-mode*="P2"],
+/* 2. Tombol Transfer Plant-1 -> Plant-2 (Biru / Indigo) */
+[data-action*="p1_to_p2" i],
+[data-action*="1-to-2" i],
+[data-action*="1_to_2" i],
+[data-action*="plant-1" i][data-action*="2" i],
+[data-mode*="p1_to_p2" i],
+[data-mode*="1-to-2" i],
+[data-mode*="1_to_2" i],
+[data-mode*="plant-1" i][data-mode*="2" i],
+.btn-transfer-1-2,
 .btn-transfer-p1-p2,
+.transfer-1-2,
 .transfer-p1-p2 {
-  border-color: #2563eb !important;
   background-color: #eff6ff !important;
+  border: 2px solid #2563eb !important;
   color: #1d4ed8 !important;
+  white-space: nowrap !important;
 }
 
-[data-action*="2"][data-action*="1"],
-[data-mode*="P2"][data-mode*="P1"],
+[data-action*="p1_to_p2" i]:hover,
+[data-action*="1-to-2" i]:hover,
+[data-action*="1_to_2" i]:hover,
+[data-mode*="p1_to_p2" i]:hover,
+[data-mode*="1-to-2" i]:hover,
+[data-mode*="1_to_2" i]:hover,
+.btn-transfer-1-2:hover,
+.btn-transfer-p1-p2:hover,
+.transfer-1-2:hover,
+.transfer-p1-p2:hover {
+  background-color: #dbeafe !important;
+  border-color: #1d4ed8 !important;
+}
+
+/* 3. Tombol Transfer Plant-2 -> Plant-1 (Hijau / Emerald) */
+[data-action*="p2_to_p1" i],
+[data-action*="2-to-1" i],
+[data-action*="2_to_1" i],
+[data-action*="plant-2" i][data-action*="1" i],
+[data-mode*="p2_to_p1" i],
+[data-mode*="2-to-1" i],
+[data-mode*="2_to_1" i],
+[data-mode*="plant-2" i][data-mode*="1" i],
+.btn-transfer-2-1,
 .btn-transfer-p2-p1,
+.transfer-2-1,
 .transfer-p2-p1 {
-  border-color: #059669 !important;
   background-color: #ecfdf5 !important;
+  border: 2px solid #059669 !important;
   color: #047857 !important;
+  white-space: nowrap !important;
 }
 
-.btn-transfer-p1-p2,
-.btn-transfer-p2-p1,
-.transfer-p1-p2,
-.transfer-p2-p1 {
-  white-space: nowrap;
+[data-action*="p2_to_p1" i]:hover,
+[data-action*="2-to-1" i]:hover,
+[data-action*="2_to_1" i]:hover,
+[data-mode*="p2_to_p1" i]:hover,
+[data-mode*="2-to-1" i]:hover,
+[data-mode*="2_to_1" i]:hover,
+.btn-transfer-2-1:hover,
+.btn-transfer-p2-p1:hover,
+.transfer-2-1:hover,
+.transfer-p2-p1:hover {
+  background-color: #d1fae5 !important;
+  border-color: #047857 !important;
 }
 
-/* Footer 2 baris presisi */
+/* 4. Footer rapi 2 baris presisi */
+footer,
+.footer,
 .app-footer,
-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 10px 16px 14px;
-  text-align: center;
-  line-height: 1.35;
+.copyright-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  padding: 10px 16px 14px !important;
+  text-align: center !important;
+  line-height: 1.35 !important;
 }
 
-.footer-line-1 {
-  font-size: 11px;
+.daisha-footer-line-1 {
+  display: block;
+  font-size: 11.5px;
   font-weight: 600;
   color: #64748b;
 }
 
-.footer-line-2 {
+.daisha-footer-line-2 {
+  display: block;
   font-size: 10.5px;
   font-weight: 500;
   color: #94a3b8;
