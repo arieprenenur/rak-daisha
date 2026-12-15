@@ -102,26 +102,42 @@ export function getActivityBadgeHTML(act) {
   return `<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded text-[10px] font-extrabold">${act}</span>`;
 }
 
-export function getAgingLabel(timestampMs, status, station = "") {
-  const st = (status || "").trim();
-  const stn = (station || "").toLowerCase();
+function parseTimestampMs(rawTs) {
+  if (rawTs === null || rawTs === undefined || rawTs === "") return null;
+  if (typeof rawTs === "number") {
+    if (!Number.isFinite(rawTs) || rawTs <= 0) return null;
+    // Jika nilai berupa epoch detik (10 digit), konversi ke milidetik
+    return rawTs < 1e11 ? rawTs * 1000 : rawTs;
+  }
+  const num = Number(rawTs);
+  if (Number.isFinite(num) && num > 0) {
+    return num < 1e11 ? num * 1000 : num;
+  }
+  const parsed = Date.parse(String(rawTs));
+  return Number.isNaN(parsed) ? null : parsed;
+}
 
-  const isAbnormality = st === "Abnormality";
-  const isRepairOrRusak = st === "Rusak" || st === "Repair";
+export function getAgingLabel(timestampMs, status, station = "") {
+  const st = String(status || "").trim();
+  const stn = String(station || "").toLowerCase().replace(/[_-]+/g, " ");
+
+  const isAbnormality = st.toLowerCase() === "abnormality";
+  const isRepairOrRusak = ["rusak", "repair"].includes(st.toLowerCase());
   const isPartNg = stn.includes("part ng");
 
-  // Durasi HANYA aktif untuk Abnormality, Repair/Rusak, dan Part NG
+  // Durasi HANYA aktif untuk Abnormality (Customer), Repair/Rusak, dan Part NG
   if (!isAbnormality && !isRepairOrRusak && !isPartNg) {
     return '<span class="text-slate-300">-</span>';
   }
 
-  if (!timestampMs) {
-    return '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0 Hari</span>';
+  const startMs = parseTimestampMs(timestampMs);
+  if (!startMs) {
+    return '<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">Aktif (Tanpa Tgl)</span>';
   }
 
-  const diffMs = Date.now() - Number(timestampMs);
-  const days = Math.max(0, Math.floor(diffMs / 86400000));
-  const hours = Math.max(0, Math.floor((diffMs % 86400000) / 3600000));
+  const diffMs = Math.max(0, Date.now() - startMs);
+  const days = Math.floor(diffMs / 86400000);
+  const hours = Math.floor((diffMs % 86400000) / 3600000);
 
   const label = days > 0 ? `${days} Hari ${hours} Jam` : `${hours} Jam`;
 
