@@ -8,6 +8,7 @@ import { startCameraStream, stopCameraStream, setScannerPaused, toggleTorch, dec
 import { showToast, triggerFeedback, getStatusBadgeHTML, getActivityBadgeHTML, getAgingLabel } from "./ui.js";
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+const DEFAULT_STATIONS = ["Empty Area", "Storage WIP", "Storage FG", "Part NG"];
 
 let cachedDb = { packaging: [], stations: [], users: [], logs: [] };
 let currentPage = "monitor";
@@ -203,7 +204,7 @@ function navigateTo(pageId) {
   const pageMeta = {
     monitor: ["Live Monitor Packaging", "Monitoring sebaran packaging PT. KBI Plant-1, Plant-2 & Abnormality Customer"],
     scanner: ["Scan Packaging (Transaksi Harian)", "Transfer antar-plant (Plant-1 ⇄ Plant-2) & Abnormality ke Customer"],
-    opname: ["Stock Opname Packaging", "Verifikasi fisik detail per station (Empty Area, Blowmolding, Storage, Finishing)"],
+    opname: ["Stock Opname Packaging", "Verifikasi fisik detail per station (Empty Area, Storage WIP, Storage FG, Part NG)"],
     master: ["Master Data & Label QR", "Kelola database packaging, station opname, pengguna & cetak label QR"],
     logs: ["Audit Log Packaging", "Riwayat kronologis transfer antar-plant, abnormality & hasil Stock Opname"]
   };
@@ -253,11 +254,10 @@ function renderMonitorPage() {
   document.getElementById("kpiRusakHilang").innerText = countNg;
   document.getElementById("kpiTotalUnit").innerText = `${allPack.length} Unit`;
 
-  const stationNames = ["Empty Area", "Blowmolding", "Storage", "Finishing"];
   const buildStationBreakdown = (plantName, containerId) => {
     const el = document.getElementById(containerId);
     if (!el) return;
-    const rows = stationNames.map((st) => {
+    const rows = DEFAULT_STATIONS.map((st) => {
       const tag = `${plantName} | ${st}`;
       const cnt = allPack.filter((p) => p[3] === "Normal" && p[2] === plantName && (p[5] || "").toLowerCase() === tag.toLowerCase()).length;
       return `
@@ -542,11 +542,7 @@ function populateOpnameStations() {
   const stations = (cachedDb.stations || []).filter((s) => s[1] === plant);
 
   if (stations.length === 0) {
-    stationSelect.innerHTML = `
-      <option value="Empty Area">Empty Area</option>
-      <option value="Blowmolding">Blowmolding</option>
-      <option value="Storage">Storage</option>
-      <option value="Finishing">Finishing</option>`;
+    stationSelect.innerHTML = DEFAULT_STATIONS.map((st) => `<option value="${st}">${st}</option>`).join("");
   } else {
     stationSelect.innerHTML = stations.map((s) => `<option value="${s[2]}">${s[2]} (${s[0]})</option>`).join("");
   }
