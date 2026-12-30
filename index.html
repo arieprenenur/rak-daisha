@@ -902,9 +902,7 @@
             const rawVal = (cb.value || '').trim();
             const cellId = tr?.cells[1]?.innerText.trim() || '';
             const id = cellId || (rawVal && rawVal.toLowerCase() !== 'on' ? rawVal : '-');
-            const tipe = tr?.cells[2]?.innerText.trim() || '-';
-            const plant = tr?.cells[3]?.innerText.trim() || '-';
-            return { id, tipe, plant };
+            return { id };
           });
 
           const pages = [];
@@ -919,7 +917,6 @@
                   <div class="qr-header">PT. KBI &bull; WIP PACKAGING</div>
                   <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=${qrSize * 2}x${qrSize * 2}&data=${encodeURIComponent(item.id)}" alt="${item.id}">
                   <div class="qr-id">${item.id}</div>
-                  <div class="qr-meta">${item.tipe} &bull; ${item.plant}</div>
                 </div>
               `).join('')}
             </div>
@@ -976,12 +973,6 @@
                   font-weight: 900;
                   margin-top: 1.5mm;
                   word-break: break-all;
-                }
-                .qr-meta {
-                  font-size: ${perPage === 16 ? '7px' : '9px'};
-                  font-weight: 600;
-                  color: #475569;
-                  margin-top: 0.5mm;
                 }
               </style>
             </head>
