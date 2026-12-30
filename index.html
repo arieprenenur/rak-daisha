@@ -690,9 +690,16 @@
             <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 lg:col-span-2 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/70 pb-3">
                 <h3 class="text-sm font-extrabold text-white">Daftar Packaging Terdaftar</h3>
-                <button onclick="App.printSelectedQrLabels()" class="h-9 px-4 bg-[#F22B00] hover:bg-[#d92600] text-white font-bold text-xs rounded-xl flex items-center gap-2">
-                  <i data-lucide="printer" class="w-4 h-4"></i> Cetak QR Terpilih (<span id="qrSelectedCount">0</span>)
-                </button>
+                <!-- PILIHAN LAYOUT CETAK QR: 8 atau 16 per lembar A4 -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="qrLayoutSelect" class="h-9 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-slate-200 focus:outline-none focus:border-[#F22B00]">
+                    <option value="8">8 QR / A4 (2 × 4)</option>
+                    <option value="16">16 QR / A4 (4 × 4)</option>
+                  </select>
+                  <button onclick="App.printSelectedQrLabels()" class="h-9 px-4 bg-[#F22B00] hover:bg-[#d92600] text-white font-bold text-xs rounded-xl flex items-center gap-2">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Cetak QR Terpilih (<span id="qrSelectedCount">0</span>)
+                  </button>
+                </div>
               </div>
               <div class="overflow-x-auto max-h-[420px]">
                 <table class="w-full text-left text-xs">
@@ -868,5 +875,136 @@
   <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 bg-[#11161D]/95 backdrop-blur-md border-t border-slate-800 z-40 px-2 py-1.5 flex items-center justify-around shadow-[0_-6px_24px_rgba(0,0,0,0.45)]"></nav>
 
   <script type="module" src="/js/app.js"></script>
+
+  <!-- Override cetak QR agar 1 lembar A4 berisi 8 (2x4) atau 16 (4x4) label -->
+  <script>
+    window.addEventListener('load', () => {
+      const bindPrintOverride = () => {
+        if (!window.App) return false;
+
+        window.App.printSelectedQrLabels = function () {
+          const checked = [...document.querySelectorAll('#masterPackBody input[type="checkbox"]:checked')];
+          if (!checked.length) {
+            if (typeof this.showToast === 'function') {
+              this.showToast('Pilih minimal 1 packaging untuk dicetak!', 'warning');
+            }
+            return;
+          }
+
+          const perPage = parseInt(document.getElementById('qrLayoutSelect')?.value || '8', 10);
+          const cols = perPage === 16 ? 4 : 2;
+          const rows = 4; // 2x4 = 8, 4x4 = 16
+          const qrSize = perPage === 16 ? 88 : 130;
+          const cardHeightMm = perPage === 16 ? 67 : 68;
+
+          const items = checked.map((cb) => {
+            const tr = cb.closest('tr');
+            const id = cb.value || tr?.cells[1]?.innerText.trim() || '-';
+            const tipe = tr?.cells[2]?.innerText.trim() || '-';
+            const plant = tr?.cells[3]?.innerText.trim() || '-';
+            return { id, tipe, plant };
+          });
+
+          const pages = [];
+          for (let i = 0; i < items.length; i += perPage) {
+            pages.push(items.slice(i, i + perPage));
+          }
+
+          const pagesHtml = pages.map((pageItems) => `
+            <div class="a4-sheet">
+              ${pageItems.map((item) => `
+                <div class="qr-card">
+                  <div class="qr-header">PT. KBI &bull; WIP PACKAGING</div>
+                  <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=${qrSize * 2}x${qrSize * 2}&data=${encodeURIComponent(item.id)}" alt="${item.id}">
+                  <div class="qr-id">${item.id}</div>
+                  <div class="qr-meta">${item.tipe} &bull; ${item.plant}</div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('');
+
+          const win = window.open('', '_blank');
+          if (!win) {
+            if (typeof this.showToast === 'function') {
+              this.showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak QR.', 'error');
+            }
+            return;
+          }
+
+          win.document.write(`
+            <!DOCTYPE html>
+            <html lang="id">
+            <head>
+              <meta charset="UTF-8">
+              <title>Cetak QR Packaging (${perPage} per A4)</title>
+              <style>
+                @page { size: A4 portrait; margin: 6mm; }
+                * { box-sizing: border-box; margin: 0; padding: 0; }
+                body { font-family: Inter, Arial, sans-serif; background: #fff; color: #0f172a; }
+                .a4-sheet {
+                  display: grid;
+                  grid-template-columns: repeat(${cols}, 1fr);
+                  grid-template-rows: repeat(${rows}, ${cardHeightMm}mm);
+                  gap: 3mm;
+                  width: 100%;
+                  page-break-after: always;
+                }
+                .a4-sheet:last-child { page-break-after: auto; }
+                .qr-card {
+                  border: 1px dashed #64748b;
+                  border-radius: 6px;
+                  padding: ${perPage === 16 ? '2mm' : '4mm'};
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  text-align: center;
+                  overflow: hidden;
+                }
+                .qr-header {
+                  font-size: ${perPage === 16 ? '7px' : '9px'};
+                  font-weight: 800;
+                  letter-spacing: 0.4px;
+                  color: #334155;
+                  margin-bottom: 1.5mm;
+                }
+                .qr-img { width: ${qrSize}px; height: ${qrSize}px; object-fit: contain; }
+                .qr-id {
+                  font-size: ${perPage === 16 ? '9px' : '12px'};
+                  font-weight: 900;
+                  margin-top: 1.5mm;
+                  word-break: break-all;
+                }
+                .qr-meta {
+                  font-size: ${perPage === 16 ? '7px' : '9px'};
+                  font-weight: 600;
+                  color: #475569;
+                  margin-top: 0.5mm;
+                }
+              </style>
+            </head>
+            <body>
+              ${pagesHtml}
+              <script>
+                window.onload = function() {
+                  setTimeout(function() { window.print(); }, 400);
+                };
+              <\/script>
+            </body>
+            </html>
+          `);
+          win.document.close();
+        };
+
+        return true;
+      };
+
+      if (!bindPrintOverride()) {
+        const timer = setInterval(() => {
+          if (bindPrintOverride()) clearInterval(timer);
+        }, 150);
+      }
+    });
+  </script>
 </body>
 </html>
