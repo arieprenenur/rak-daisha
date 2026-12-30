@@ -899,7 +899,9 @@
 
           const items = checked.map((cb) => {
             const tr = cb.closest('tr');
-            const id = cb.value || tr?.cells[1]?.innerText.trim() || '-';
+            const rawVal = (cb.value || '').trim();
+            const cellId = tr?.cells[1]?.innerText.trim() || '';
+            const id = cellId || (rawVal && rawVal.toLowerCase() !== 'on' ? rawVal : '-');
             const tipe = tr?.cells[2]?.innerText.trim() || '-';
             const plant = tr?.cells[3]?.innerText.trim() || '-';
             return { id, tipe, plant };
