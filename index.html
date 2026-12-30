@@ -135,6 +135,55 @@
     </div>
   </div>
 
+  <!-- MODAL EDIT PACKAGING (CRUD UPDATE) -->
+  <div id="editPackModal" class="hidden fixed inset-0 z-[92] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#1E2530] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-700/80 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-700/70 pb-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-white">Edit Data Packaging</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">Perbarui tipe, plant aktif, atau status kondisi</p>
+        </div>
+        <button type="button" onclick="App.closeEditPackModal()" class="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition" aria-label="Tutup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); App.saveEditPackaging();" class="space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ID Packaging</label>
+          <input type="text" id="editPackId" readonly class="w-full h-10 px-3 bg-[#11161D] border border-slate-700/80 rounded-xl text-xs font-extrabold text-slate-300 cursor-not-allowed">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Tipe Packaging</label>
+          <input type="text" id="editPackType" required class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white uppercase focus:outline-none focus:border-[#F22B00]">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Plant Aktif</label>
+            <select id="editPackPlant" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white focus:outline-none focus:border-[#F22B00]">
+              <option value="Plant-1">Plant-1</option>
+              <option value="Plant-2">Plant-2</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Status Kondisi</label>
+            <select id="editPackStatus" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white focus:outline-none focus:border-[#F22B00]">
+              <option value="Normal">Normal</option>
+              <option value="Abnormality">Abnormality</option>
+              <option value="Rusak">Rusak</option>
+              <option value="Hilang">Hilang</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button type="button" onclick="App.closeEditPackModal()" class="h-10 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs transition">Batal</button>
+          <button type="submit" id="btnSaveEditPack" class="h-10 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl text-xs transition">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- DESKTOP SLIM ICON SIDEBAR (>= 768px) -->
   <aside class="hidden md:flex flex-col items-center w-16 bg-[#11161D] border-r border-slate-800/90 shrink-0 sticky top-0 h-screen z-30 py-3">
     <button onclick="App.navigateTo('monitor')" class="w-10 h-10 rounded-xl bg-[#1E2530] border border-slate-700/80 flex items-center justify-center mb-4 hover:border-slate-500 transition" title="WIP Packaging Control - PT. KBI">
@@ -701,52 +750,30 @@
                   </button>
                 </div>
               </div>
-              <div class="overflow-x-auto max-h-[420px]">
-                <table class="w-full text-left text-xs">
-                  <thead class="sticky top-0 bg-[#1E2530] text-slate-400 uppercase font-bold border-b border-slate-700/80">
-                    <tr>
-                      <th class="py-3 px-3 w-10"><input type="checkbox" onchange="App.toggleAllQrCheckboxes(this)" class="w-4 h-4 accent-[#F22B00]"></th>
-                      <th class="py-3 px-2">ID Packaging</th>
-                      <th class="py-3 px-2">Tipe</th>
-                      <th class="py-3 px-2">Plant</th>
-                      <th class="py-3 px-2">Status</th>
-                      <th class="py-3 px-3 text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="masterPackBody" class="divide-y divide-slate-800/80 font-medium text-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
 
-          <!-- Sub-Tab 2: Master Station Opname -->
-          <div id="mView-station" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 space-y-3.5 h-fit">
-              <h3 class="text-sm font-extrabold text-white border-b border-slate-700/70 pb-3">Tambah Station Opname</h3>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ID Station</label>
-                <input type="text" id="newStationId" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white uppercase" placeholder="STN-P1-05">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Plant</label>
-                <select id="newStationPlant" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white">
+              <!-- FILTER DAFTAR PACKAGING -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-5 relative">
+                  <input type="text" id="masterPackSearch" oninput="App.filterMasterPackagingTable()" class="w-full h-9 px-3.5 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-[#F22B00]" placeholder="Cari ID Packaging / Tipe...">
+                </div>
+                <select id="masterPackPlantFilter" onchange="App.filterMasterPackagingTable()" class="sm:col-span-3 h-9 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-slate-200 focus:outline-none focus:border-[#F22B00]">
+                  <option value="">Semua Plant</option>
                   <option value="Plant-1">Plant-1</option>
                   <option value="Plant-2">Plant-2</option>
                 </select>
+                <select id="masterPackStatusFilter" onchange="App.filterMasterPackagingTable()" class="sm:col-span-3 h-9 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-slate-200 focus:outline-none focus:border-[#F22B00]">
+                  <option value="">Semua Status</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Abnormality">Abnormality</option>
+                  <option value="Rusak">Rusak</option>
+                  <option value="Hilang">Hilang</option>
+                </select>
+                <button type="button" onclick="App.resetMasterPackagingFilter()" class="sm:col-span-1 h-9 px-2 bg-[#161B22] hover:bg-slate-800 border border-slate-700 text-slate-300 rounded-xl text-xs font-bold flex items-center justify-center transition" title="Reset Filter">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
               </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Nama Station WIP</label>
-                <input type="text" id="newStationName" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs font-bold text-white" placeholder="Empty Area / Storage WIP / Storage FG / Part NG">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Keterangan</label>
-                <input type="text" id="newStationNote" class="w-full h-10 px-3 bg-[#161B22] border border-slate-700 rounded-xl text-xs text-white" placeholder="Area penyimpanan rak...">
-              </div>
-              <button onclick="App.handleAddStation()" class="w-full h-10 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl text-xs">Simpan Station</button>
-            </div>
+              <p id="masterPackFilterInfo" class="text-[11px] text-slate-400 font-medium -mt-1"></p>
 
-            <div class="bg-[#1E2530] p-5 rounded-2xl border border-slate-700/70 lg:col-span-2 space-y-4">
-              <h3 class="text-sm font-extrabold text-white border-b border-slate-700/70 pb-3">Daftar Station Stock Opname</h3>
               <div class="overflow-x-auto max-h-[420px]">
                 <table class="w-full text-left text-xs">
                   <thead class="sticky top-0 bg-[#1E2530] text-slate-400 uppercase font-bold border-b border-slate-700/80">
@@ -867,7 +894,7 @@
     <footer class="app-footer text-center py-3.5 px-4 mt-8 border-t border-slate-800/80 text-slate-500 text-[11px]">
       <span>&copy; 2026 &middot; WIP Packaging Control System</span>
       <span class="mx-1.5">&bull;</span>
-      <span>Created by_ Mas Arie</span>
+      <span>Created by_ Mas Arie ( 0812-2119-0018 )</span>
     </footer>
   </div>
 
@@ -988,6 +1015,173 @@
           `);
           win.document.close();
         };
+
+        // ---------------------------------------------------------------
+        // FILTER & CRUD UPDATE (EDIT) MASTER PACKAGING
+        // ---------------------------------------------------------------
+        window.App.filterMasterPackagingTable = function () {
+          const tbody = document.getElementById('masterPackBody');
+          if (!tbody) return;
+
+          const q = (document.getElementById('masterPackSearch')?.value || '').trim().toLowerCase();
+          const plant = (document.getElementById('masterPackPlantFilter')?.value || '').trim().toLowerCase();
+          const status = (document.getElementById('masterPackStatusFilter')?.value || '').trim().toLowerCase();
+
+          let total = 0;
+          let shown = 0;
+
+          [...tbody.querySelectorAll('tr')].forEach((tr) => {
+            if (!tr.cells || tr.cells.length < 5) return;
+            total++;
+
+            const idText = (tr.cells[1]?.innerText || '').toLowerCase();
+            const tipeText = (tr.cells[2]?.innerText || '').toLowerCase();
+            const plantText = (tr.cells[3]?.innerText || '').toLowerCase();
+            const statusText = (tr.cells[4]?.innerText || '').toLowerCase();
+
+            const matchQ = !q || idText.includes(q) || tipeText.includes(q);
+            const matchPlant = !plant || plantText.includes(plant);
+            const matchStatus = !status || statusText.includes(status);
+
+            const visible = matchQ && matchPlant && matchStatus;
+            tr.style.display = visible ? '' : 'none';
+            if (visible) shown++;
+          });
+
+          const info = document.getElementById('masterPackFilterInfo');
+          if (info) {
+            info.textContent = total > 0 ? `Menampilkan ${shown} dari ${total} packaging` : '';
+          }
+        };
+
+        window.App.resetMasterPackagingFilter = function () {
+          const s = document.getElementById('masterPackSearch');
+          const p = document.getElementById('masterPackPlantFilter');
+          const st = document.getElementById('masterPackStatusFilter');
+          if (s) s.value = '';
+          if (p) p.value = '';
+          if (st) st.value = '';
+          this.filterMasterPackagingTable();
+        };
+
+        window.App.injectMasterPackEditButtons = function () {
+          const tbody = document.getElementById('masterPackBody');
+          if (!tbody) return;
+
+          [...tbody.querySelectorAll('tr')].forEach((tr) => {
+            const actionCell = tr.cells[5];
+            if (!actionCell || actionCell.querySelector('.btn-edit-pack')) return;
+
+            const id = (tr.cells[1]?.innerText || '').trim();
+            const tipe = (tr.cells[2]?.innerText || '').trim();
+            const plant = (tr.cells[3]?.innerText || '').trim();
+            const statusRaw = (tr.cells[4]?.innerText || '').replace(/[•●]/g, '').trim();
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-edit-pack p-1.5 text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 rounded-lg transition';
+            btn.title = 'Edit Packaging';
+            btn.innerHTML = '<i data-lucide="pencil" class="w-4 h-4"></i>';
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              window.App.openEditPackModal({ id, tipe, plant, status: statusRaw });
+            };
+
+            const wrap = actionCell.querySelector('div') || actionCell;
+            wrap.insertBefore(btn, wrap.firstChild);
+          });
+
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        };
+
+        window.App.openEditPackModal = function (item) {
+          document.getElementById('editPackId').value = item.id || '';
+          document.getElementById('editPackType').value = item.tipe || '';
+          document.getElementById('editPackPlant').value = item.plant.includes('2') ? 'Plant-2' : 'Plant-1';
+          const stSelect = document.getElementById('editPackStatus');
+          const normStatus = ['Normal', 'Abnormality', 'Rusak', 'Hilang'].find((s) =>
+            (item.status || '').toLowerCase().includes(s.toLowerCase())
+          ) || 'Normal';
+          if (stSelect) stSelect.value = normStatus;
+          document.getElementById('editPackModal').classList.remove('hidden');
+        };
+
+        window.App.closeEditPackModal = function () {
+          document.getElementById('editPackModal').classList.add('hidden');
+        };
+
+        window.App.saveEditPackaging = async function () {
+          const id = document.getElementById('editPackId').value.trim();
+          const tipe = document.getElementById('editPackType').value.trim().toUpperCase();
+          const plant = document.getElementById('editPackPlant').value;
+          const status = document.getElementById('editPackStatus').value;
+
+          if (!id || !tipe) return;
+
+          const btn = document.getElementById('btnSaveEditPack');
+          const prevText = btn ? btn.textContent : '';
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan...';
+          }
+
+          try {
+            // Update tampilan baris di tabel secara langsung
+            const tbody = document.getElementById('masterPackBody');
+            const targetRow = tbody
+              ? [...tbody.querySelectorAll('tr')].find((r) => (r.cells[1]?.innerText || '').trim() === id)
+              : null;
+
+            if (targetRow) {
+              targetRow.cells[2].textContent = tipe;
+              targetRow.cells[3].textContent = plant;
+              const badgeClass =
+                status === 'Normal'
+                  ? 'bg-emerald-500/15 text-emerald-400'
+                  : status === 'Abnormality'
+                  ? 'bg-blue-500/15 text-blue-300'
+                  : status === 'Rusak'
+                  ? 'bg-amber-500/15 text-amber-300'
+                  : 'bg-rose-500/15 text-rose-400';
+              targetRow.cells[4].innerHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">&bull; ${status}</span>`;
+            }
+
+            // Sinkronkan ke API backend jika tersedia
+            if (typeof this.callApi === 'function') {
+              await this.callApi('updatePackaging', [id, tipe, plant, status]);
+            }
+
+            this.closeEditPackModal();
+            this.filterMasterPackagingTable();
+            if (typeof this.showToast === 'function') {
+              this.showToast(`Packaging ${id} berhasil diperbarui!`, 'success');
+            }
+          } catch (err) {
+            if (typeof this.showToast === 'function') {
+              this.showToast('Gagal menyimpan perubahan: ' + (err.message || err), 'error');
+            }
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = prevText || 'Simpan Perubahan';
+            }
+          }
+        };
+
+        // Pantau perubahan isi #masterPackBody agar tombol Edit & Filter selalu aktif setelah sync/render ulang
+        const packBodyEl = document.getElementById('masterPackBody');
+        if (packBodyEl && !packBodyEl.dataset.crudObserved) {
+          packBodyEl.dataset.crudObserved = '1';
+          const observer = new MutationObserver(() => {
+            window.App.injectMasterPackEditButtons();
+            window.App.filterMasterPackagingTable();
+          });
+          observer.observe(packBodyEl, { childList: true });
+          window.App.injectMasterPackEditButtons();
+          window.App.filterMasterPackagingTable();
+        }
 
         return true;
       };
